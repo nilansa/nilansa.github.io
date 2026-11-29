@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Importance Sampling · From linear regression to a two-layer network</title>
+<style>
+:root{color-scheme:light;--paper:#f8f5ed;--ink:#202727;--muted:#4d5c5a;--teal:#005c52;--line:#c8d3cc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.68 system-ui,sans-serif}header,main,footer{width:min(100% - 2rem,44rem);margin:auto}header{padding:2.6rem 0 1.1rem;border-bottom:1px solid var(--line)}h1,h2{font-family:Georgia,serif;line-height:1.14}h1{font-size:clamp(2.55rem,8vw,4.4rem);margin:.5rem 0 1rem}h2{font-size:clamp(1.55rem,5vw,2rem);margin:2.2rem 0 .65rem}a{color:var(--teal);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--teal);outline-offset:4px}.lede{font-size:1.2rem}.note{padding:1rem;background:#e7efeb;border-left:4px solid var(--teal)}.note p{margin:.55rem 0}nav,.source,footer{color:var(--muted);font-size:.93rem}.source{margin-top:-.4rem}nav ul{padding-left:1.2rem}li{padding:.15rem 0}footer{padding:2rem 0}cite{font-style:italic}
+
+.eq{background:#e7efeb;padding:.75rem 1rem;border-left:4px solid var(--teal);font:1.1rem/1.5 Georgia,serif;overflow-wrap:anywhere}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.8rem;margin:1rem 0}.cell{border:1px solid var(--line);background:#fffdf8;border-radius:.5rem;padding:.85rem}.cell p{margin:.4rem 0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line)}code{overflow-wrap:anywhere}h3{line-height:1.35}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Parent"><a href="/explainer/">Explainer index</a></nav>
+<h1>Importance sampling</h1>
+<p class="lede">Sample useful examples more often. Correct for that extra attention. The correction works without convexity. A cheap way to find useful examples is the hard part.</p>
+</header>
+<main><article>
+<nav aria-label="On this page"><ul><li><a href="#toy">Start with two examples</a></li><li><a href="#math">Derive the rule</a></li><li><a href="#lsh">See why LSH fits linear regression</a></li><li><a href="#net">Change to a two-layer network</a></li><li><a href="#test">Find out what failed</a></li></ul></nav>
+<section id="toy"><h2>1. Same mean, less noise</h2>
+<p>Freeze the model for one step. Suppose a training set has two examples. Their gradients in one parameter are 1 and 9. The full gradient is 5. You can afford to compute only one of the two.</p>
+<div class="row">
+<div class="cell"><strong>Uniform</strong><p>Draw each example half the time. You get either 1 or 9. Across draws the mean is 5, but each estimate is off by 4.</p></div>
+<div class="cell"><strong>Importance sampling</strong><p>Draw the second example 90% of the time. Multiply its gradient by 0.5 / 0.9. Draw the first 10% of the time and multiply by 0.5 / 0.1. Both draws now give 5.</p></div>
+</div>
+<p>Without correction the mean would be 8.2, not 5. And zero noise is special to this toy: the gradients point in the same direction. In a real model, directions differ. If you oversample the <em>wrong</em> example, correcting a rare large gradient can make the estimate noisier than uniform sampling.</p>
+</section>
+<section id="math"><h2>2. The identity does not require convexity</h2>
+<p>Let N be the number of examples, gᵢ the gradient of example i at the current parameters, and qᵢ the probability of drawing i. The original objective weights each example by 1/N. Draw one example and use this estimate:</p>
+<p class="eq">ĝ = gᵢ / (N qᵢ), &nbsp; so &nbsp; E[ĝ] = Σᵢ qᵢ · gᵢ / (N qᵢ) = (1/N) Σᵢ gᵢ.</p>
+<p>The probability cancels. That is why the mean is right. Use the probability of the <em>actual draw</em>, including the bucket selection and fallback rule, not a raw similarity score. A draw must have positive probability wherever its gradient is nonzero. If the sampler changes with the model, apply the calculation at the current step, conditional on the information used to define the draw.</p>
+<details><summary>Why prefer large gradient norms?</summary>
+<p>The total variance across the gradient coordinates is the second moment minus the squared length of the mean. The mean is fixed. Minimize the second moment:</p>
+<p class="eq">E[‖ĝ‖²] = (1/N²) Σᵢ ‖gᵢ‖² / qᵢ.</p>
+<p>Cauchy–Schwarz gives Σᵢ ‖gᵢ‖²/qᵢ ≥ (Σᵢ ‖gᵢ‖)² because Σᵢ qᵢ = 1. Equality needs qᵢ to be proportional to ‖gᵢ‖. This is for the one-draw estimator above, or the average of independent draws with replacement at fixed parameters. It does not say how to obtain those norms cheaply.</p>
+</details>
+<p><strong>Three questions are different:</strong> Is the gradient estimate correct on average? Does sampling reduce its variance at a given model state? Does that make training faster in time? Convexity can support convergence guarantees. It is not needed for the first two calculations. Nonconvex training has no general promise of reaching the global optimum.</p>
+</section>
+<section id="lsh"><h2>3. Why a hash lookup can help linear regression</h2>
+<p>Predict w·xᵢ for a fixed input xᵢ and label yᵢ. With loss ½(w·xᵢ − yᵢ)², the gradient is (w·xᵢ − yᵢ)xᵢ. Its length is the absolute prediction error times the length of xᵢ.</p>
+<p class="eq">‖gᵢ‖ = |(w·xᵢ − yᵢ)‖xᵢ‖| = |[w, −1] · [xᵢ‖xᵢ‖, yᵢ‖xᵢ‖]|.</p>
+<p>The right vector stays the same for each training example. Only the left vector changes as the model trains. This lets us build an index once and make a new query at each step.</p>
+<p>Locality-sensitive hashing (LSH) uses hash buckets whose collision rates depend on a chosen similarity. Chen, Xu, and Shrivastava use the gradient-norm identity to design their LSH sampler, LGD. The magnitude matters: a large negative residual is as important as a large positive one. They use a quadratic feature transformation to turn the squared inner product into an ordinary inner product before hashing. The bucket procedure produces a nonuniform sample, and the estimator corrects for how it was drawn. The sampler does not return the exact optimum q, and a similarity ordering alone does not guarantee lower variance.</p>
+<p class="source"><a href="https://proceedings.neurips.cc/paper/2019/file/a1e865a9b1065392ed6035d8ccd072d9-Paper.pdf#page=3">Chen, Xu, and Shrivastava, <cite>Fast and Accurate Stochastic Gradient Estimation</cite>, NeurIPS 2019, Eq. 4 and §§2–3</a></p>
+</section>
+<section id="net"><h2>4. What changes in a two-layer network</h2>
+<p>Use a hidden layer hᵢ = ReLU(Wxᵢ) and a scalar output v·hᵢ. Put rᵢ = v·hᵢ − yᵢ. For squared loss with a factor of ½, the gradient of v is rᵢhᵢ. The gradient of W is rᵢ times an outer product: take v, zero the entries for inactive ReLUs, and multiply by xᵢᵀ.</p>
+<p class="eq">∂ℓᵢ/∂v = rᵢhᵢ. &nbsp; ∂ℓᵢ/∂W = rᵢ(v ⊙ 1[Wxᵢ &gt; 0])xᵢᵀ.</p>
+<p>A hidden unit can switch on or off as W changes. Its representation and its gradient contribution then change. An index on raw inputs, stale hidden features, or large residuals may miss which examples have the largest gradients now. The linear trick no longer supplies <em>that same fixed data representation for the full gradient norm</em>. This is a property of the proxy, not a failure of the sampling identity.</p>
+<div class="note"><p><strong>Counterexample with one ReLU:</strong> set W = v = 1, with no biases. Example A has x = 1, y = 0. Example B has x = −1, y = 1. Both have |r| = 1 and the same loss. A activates the ReLU and has gradient (1, 1) for (W, v). B does not activate it and has gradient (0, 0). The residual is the same size, but only A can move either parameter at this step.</p></div>
+<p>If you freeze W, hᵢ stays fixed. Training only the squared-loss output head is linear regression on hᵢ, so the fixed-feature argument applies again. With joint training, a head-gradient estimate can still be a useful proxy, but it does not measure the gradient of W.</p>
+<h3>The paper already tested a nonlinear model</h3>
+<p>LGD’s BERT experiment updates the whole model during fine-tuning. It hashes pooled BERT representations, refreshes them periodically, and uses the classifier’s parameters to query for examples. The paper reports gains by epoch on MRPC and RTE, not a BERT wall-clock comparison. This is evidence against “LSH only works for convex models.” It is not evidence that a static index on raw inputs will work for every network. <a href="https://arxiv.org/pdf/1910.14162#page=19">Preprint Appendix E</a> · <a href="https://proceedings.neurips.cc/paper/2019/file/a1e865a9b1065392ed6035d8ccd072d9-Paper.pdf#page=9">Conference paper §3.2</a></p>
+<p><a href="https://proceedings.mlr.press/v80/katharopoulos18a.html">Katharopoulos and Fleuret (ICML 2018)</a> use an inexpensive gradient-norm bound for neural-network example sampling. <a href="https://proceedings.mlsys.org/paper_files/paper/2020/file/ca3480d82599b9b9b7040655483825c1-Paper.pdf">SLIDE</a> and <a href="https://openreview.net/pdf?id=wWK7yXkULyh">MONGOOSE</a> use hashing to reduce computation inside a network, such as selecting neurons or outputs. Do not confuse that with choosing training examples for an unbiased gradient of the original objective.</p>
+</section>
+<section id="test"><h2>5. How to diagnose a two-layer result</h2>
+<p>Start at three frozen checkpoints: early, middle, and late. On a small set, compute the true per-example gradients once. Compare the following proposals against the same full gradient. This is a diagnosis, not a recommended production training loop.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Gradient sampling diagnosis">
+<table><thead><tr><th scope="col">Compare</th><th scope="col">What it tells you</th></tr></thead>
+<tbody>
+<tr><th scope="row">Uniform vs. true norms</th><td>The largest possible reduction for this one-draw estimator. If the gap is small, better hashing cannot buy much at this checkpoint.</td></tr>
+<tr><th scope="row">True norms vs. head proxy</th><td>Whether the changing hidden-layer gradients are missing from the score.</td></tr>
+<tr><th scope="row">Head proxy vs. LSH</th><td>Whether the hash sampler and bucket sizes preserve useful probabilities.</td></tr>
+<tr><th scope="row">Frozen vs. refreshed features</th><td>Whether representation drift explains the loss of accuracy. Measure refresh cost too.</td></tr>
+</tbody></table></div>
+<p>Report mean error, gradient variance, and wall-clock time at the same validation loss. Check multiple seeds. If possible, mix in an explicit uniform component: qᵢ = (1 − ε) q<sub>proxy</sub>(i) + ε/N. This gives every example a chance, but still requires the actual mixture probabilities in the correction. Check it before changing model size or claiming convexity caused the result.</p>
+<div class="note"><strong>Takeaway:</strong> Convexity changes what you can promise about optimization. The relationship between the hash score and the current full gradient changes whether the sampler is useful.</div>
+</section>
+</article></main>
+<footer><a href="/explainer/">Back to the explainer index</a></footer></body></html>
