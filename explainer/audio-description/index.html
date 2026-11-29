@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Audio Description · Research Index</title>
+<style>
+:root{color-scheme:light;--paper:#f8f5ed;--ink:#202727;--muted:#4d5c5a;--teal:#005c52;--line:#c8d3cc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.04rem/1.6 system-ui,sans-serif}header,main,footer{width:min(100% - 2rem,46rem);margin:auto}header{padding:3rem 0 1rem}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2.55rem,8vw,5rem);margin:.6rem 0 1rem}h2{font-size:1.65rem;margin-top:0}nav,.kicker{color:var(--muted);font-size:.9rem}nav a+a{margin-left:1rem}a{color:var(--teal);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--teal);outline-offset:4px}.lede{font-size:1.22rem}.card{border:1px solid var(--line);border-radius:.65rem;background:#fffdf8;padding:clamp(1rem,4vw,1.8rem);margin:1rem 0}.formula{font-family:Georgia,serif;font-size:1.2rem;overflow-wrap:anywhere;padding:.65rem .9rem;background:#e7efeb;border-left:4px solid var(--teal)}dt{font-weight:700}dd{margin:0 0 .7rem}footer{color:var(--muted);padding:1rem 0 2rem}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Parent indexes"><a href="/explainer/">Explainer index</a><a href="/tracker/">Tracker</a></nav>
+<h1>Audio description</h1>
+<p class="lede">Given the local video and original audio, plus relevant context from the wider story, write <strong>what to narrate and when to narrate it</strong>.</p>
+</header>
+<main>
+<section class="card" aria-labelledby="formulation">
+<h2 id="formulation">The problem in one equation</h2>
+<p class="formula">P(Y | X) = P(X | Y) × P(Y) / P(X)</p>
+<dl>
+<dt>X: What the writer has access to</dt>
+<dd>The local video and original audio, plus relevant story context. Dialogue, subtitles, and a screenplay can supply context when available. The amount of context can vary with the moment.</dd>
+<dt>Y: A candidate audio description script</dt>
+<dd>A set of narration lines with their times. A human-written track gives one possible version. It does not give the only correct version.</dd>
+</dl>
+<p><strong>P(Y)</strong> is the prior over candidate scripts; it is not more footage or another input. <strong>P(X)</strong> normalizes over candidate scripts. This equation is Bayes’ rule. It does not require estimating each term separately to model <strong>P(Y | X)</strong>.</p>
+</section>
+<section class="card" aria-labelledby="story">
+<h2 id="story">A storytelling constraint</h2>
+<p>Wider context can tell a writer why an early clue matters. The description should give the audience access to the clue at the right time without explaining its later meaning too soon. A clear visual fact may already be apparent to a sighted viewer even if no one says it aloud.</p>
+<p>There is no fixed context window or assumed list of spoiler labels.</p>
+</section>
+<!-- article-entry -->
+</main>
+<footer><a href="/explainer/">Back to the explainer index</a></footer>
+</body>
+</html>
