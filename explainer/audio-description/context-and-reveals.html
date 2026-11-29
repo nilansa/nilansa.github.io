@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>What should the writer know? · Audio description research</title>
+<style>
+:root{color-scheme:light;--paper:#f8f5ed;--ink:#202727;--muted:#4d5c5a;--teal:#005c52;--line:#c8d3cc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.68 system-ui,sans-serif}header,main,footer{width:min(100% - 2rem,44rem);margin:auto}header{padding:2.6rem 0 1.1rem;border-bottom:1px solid var(--line)}h1,h2{font-family:Georgia,serif;line-height:1.14}h1{font-size:clamp(2.55rem,8vw,4.4rem);margin:.5rem 0 1rem}h2{font-size:clamp(1.55rem,5vw,2rem);margin:2.2rem 0 .65rem}a{color:var(--teal);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--teal);outline-offset:4px}.lede{font-size:1.2rem}.note{padding:1rem;background:#e7efeb;border-left:4px solid var(--teal)}.note p{margin:.55rem 0}nav,.source,footer{color:var(--muted);font-size:.93rem}.source{margin-top:-.4rem}nav ul{padding-left:1.2rem}li{padding:.15rem 0}footer{padding:2rem 0}cite{font-style:italic}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin:1rem 0}.step{background:#fffdf8;border:1px solid var(--line);border-radius:.55rem;padding:.8rem 1rem}.step p{margin:.4rem 0}.equation{font-family:Georgia,serif;font-size:1.2rem;overflow-wrap:anywhere}h3{line-height:1.3}dt{font-weight:700;margin-top:.7rem}dd{margin:.2rem 0 .75rem}
+</style></head>
+<body>
+<header>
+<nav aria-label="Parent navigation"><a href="./">Audio description index</a> · <a href="./human-practice.html">Human practice</a></nav>
+<h1>What should the writer know?</h1>
+<p class="lede">Select enough context to write a rich audio description. Give the listener the clues the film gives them, without explaining the reveal too soon.</p>
+</header>
+<main><article>
+<nav aria-label="On this page"><ul>
+<li><a href="#problem">Define the problem</a></li><li><a href="#method">Pick the first intervention</a></li><li><a href="#related">What existing work tests</a></li><li><a href="#test">Run a benchmark-first comparison</a></li><li><a href="#audit">Audit clues and reveals</a></li>
+</ul></nav>
+<section id="problem"><h2>Two decisions, one timed script</h2>
+<p class="equation"><strong>P(Y | X)</strong>: given the evidence <strong>X</strong>, write a timed description script <strong>Y</strong>.</p>
+<p>Keep the target video and original audio. Add only the nearby or distant film evidence that helps at this moment. A subtitle tells you what someone says. It may not tell you that their smile fades as another person enters. Keep the frames that show that change. Wider context can tell you why it matters.</p>
+<div class="grid">
+<div class="step"><strong>1. What the writer can use</strong><p>Local frames, soundtrack, and timecodes. Add relevant scenes, subtitles, or notes when needed.</p></div>
+<div class="step"><strong>2. What the audience can tell now</strong><p>Use what the released film has shown or made reasonably inferable by this point. This can differ from what a character knows.</p></div>
+<div class="step"><strong>3. What the writer says</strong><p>Choose a visible, useful detail and a place to say it. Keep the clue. Leave its future meaning open.</p></div>
+</div>
+<p><strong>Example:</strong> At minute 8, a guest rubs a scratch on a ring. At minute 60, the scratch identifies the guest’s accomplice. The writer can use minute 60 to recognize that the scratch matters. At minute 8, describe the gesture and the scratch if they are visible. Do not name the accomplice. If a later shot clearly shows the accomplice while a character still does not know, withholding the identity then can be an error too.</p>
+</section>
+<section id="method"><h2>Start with the selector, not a new writer</h2>
+<p>Build a time-indexed set of scene notes from the film, using the available frames and dialogue. Start each writing decision with local evidence. If the local evidence leaves a useful question open, such as who a person is or why a prop recurs, retrieve notes from nearby and distant scenes. Use entity and action matches. Add nearby evidence first if it resolves the question. Stop when the extra evidence stops helping or reaches a fixed <em>maximum</em> budget. The amount and span of context may vary for each moment. No manually selected window or whole-film spoiler list is required.</p>
+<p>Keep the retrieved scenes’ timecodes. Mark later evidence as writer context, not proof that the audience knows a fact now. Ask the writer to tie each proposed line to a frame, a sound, or other evidence available by the time it is spoken. If the later fact is useful but not yet available, revise to the sensory clue. This is a proposed guard, not a guarantee. A model might already know a film. Two lines that look safe alone can disclose a connection together. Check the sequence as well as each line.</p>
+<div class="note"><strong>Best first question:</strong> With the same writer and the same input cap, does selecting relevant context beat spending that cap on neighboring scenes? Only add the reveal check as a separate intervention, so the test can show which change helped.</div>
+</section>
+<section id="related"><h2>What we can borrow</h2>
+<dl>
+<dt>Search: test whether the evidence is sufficient.</dt>
+<dd><a href="https://arxiv.org/html/2411.06037#S3">Joren et al., <cite>Sufficient Context</cite></a> separate missing evidence from a model that fails to use available evidence. Borrow that failure split. <a href="https://arxiv.org/abs/2603.19481">NA-VQA</a> identifies evidence spans at different distances in full films. Borrow the near-versus-far breakdown. Both ask questions with specified answers; neither decides what a timed narrator should say.</dd>
+<dt>Reverse the direction: use text to retrieve the scene.</dt>
+<dd><a href="https://arxiv.org/abs/2005.04208">Condensed Movies</a> shows the established text-to-video task. Given a candidate description, can a retriever locate the right moment among nearby, visually similar alternatives? This is a check on visual grounding, not a literal measurement of P(X | Y): it ranks a finite set of clips, not all possible evidence. It cannot tell you whether a correct description reveals too much. First use it to diagnose failures, not as the main benchmark or a proxy for suspense.</dd>
+<dt>Teaching: separate knowing the answer from giving it.</dt>
+<dd><a href="https://aclanthology.org/2023.findings-emnlp.372/">MathDial</a> gives a tutor the solution but tests how the tutor helps a student without jumping straight to it. Borrow the distinction between supplying a clue and disclosing its answer. A learner’s progress sets the timing in tutoring. The film’s presentation sets it here. <a href="https://arxiv.org/abs/2611.00383">LF-VideoQA</a> offers a separate lesson about tracking what each character knows. A character’s knowledge is not the viewer’s knowledge.</dd>
+</dl>
+<h3>Does an existing benchmark test spoilers?</h3>
+<dl>
+<dt><a href="https://aclanthology.org/2025.emnlp-main.1199/">ADQA</a> and <a href="https://github.com/SEE-AI-Lab/ECCV2026_StoryTeller_StoryAD_QA">StoryAD-QA</a></dt>
+<dd>ADQA tests visual appreciation and narrative understanding over coherent segments. StoryAD-QA separately tests whether a target description carries earlier context. These test whether information is present and usable. They do not explicitly test whether an answer stays unknown before its reveal.</dd>
+<dt><a href="https://arxiv.org/html/2510.25440#S4">StoryRecall</a> and <a href="https://arxiv.org/html/2608.09765#S4">REFRAMED</a></dt>
+<dd>StoryRecall checks how well a sequence conveys the reference story. REFRAMED asks what to describe and when. Its QEval-T requires a correct answer grounded near a reference time, so it can penalize mistimed narration. Neither published protocol explicitly scores both early clue retention and non-disclosure of that clue’s later meaning.</dd>
+<dt><a href="https://github.com/lennonkc/hello-watch-assistant/tree/main/bench">Hello Watch Assistant</a></dt>
+<dd>The closest release-timing test found in this pass. This viewing-companion prototype answers questions using what its knowledge pack has unlocked by the playback timestamp. Its tests look for early disclosure. It does not score timed audio description, whether a line fits the soundtrack, or which visual clues the narration should preserve. Some test questions come from the same knowledge packs, so a wrong reveal time in a pack can escape that check. Verify the reveal against the film itself.</dd>
+</dl>
+<p><strong>Finding:</strong> There are adjacent tasks and partial timing checks. In the public tests reviewed here, there was no direct test of both halves of this AD problem: preserve a subtle clue now, and do not state its payoff before the audience can know it. This is a gap in the reviewed evaluation protocols, not a claim that nobody has studied spoilers.</p>
+</section>
+<section id="test"><h2>Test the selector on an existing benchmark first</h2>
+<ol>
+<li><strong>Choose the task.</strong> Start with REFRAMED’s published what-and-when protocol if the required footage is accessible. Set QEval-T as the primary metric before inspecting held-out results. Also report actual narration overlap with dialogue, using the same voice and playback rate. If only licensed segment inputs are available, use ADQA for segment understanding and state that it does not establish full-film context gains.</li>
+<li><strong>Compare three inputs.</strong> Local only; local plus a fixed nearby selection; local plus dynamic retrieval. Keep the same writer, local frames and audio, output rules, and per-gap speaking time. Match the additional input cap for the two context methods. Report context tokens, frames, and runtime so a gain from extra resources is visible. Keep given-time tests separate from free placement.</li>
+<li><strong>Protect the comparison.</strong> Tune on development films only. Evaluate the same held-out films in all conditions; report paired differences by film and uncertainty. No test AD, answer keys, or later AD reference tracks go into retrieval. With context held fixed, compare the release check off and on. Check missing visual evidence, wrong retrieval, unused evidence, and premature disclosure separately.</li>
+</ol>
+</section>
+<section id="audit"><h2>Use a small suspense audit</h2>
+<p>Start with 20 to 30 moments across several films. Include an early clue with a later payoff, a case where the audience knows more than a character, a visible reaction absent from subtitles, and an ordinary scene where extra context should not help. Sample each type before scoring outputs. Do not label all spoilers in the film or require every clue to point to one later scene.</p>
+<ol>
+<li>Use the released cut. Record the visible cue, its timestamp, the later fact, and the earliest point at which the film makes that fact clear. Let reviewers mark uncertain reveal times or multiple supporting scenes.</li>
+<li>Have independent reviewers score anonymized tracks. Play the story prefix first, without showing the ending or method name; ask what the listener can infer. Then use the released cut and the source annotations to score clue retention, premature disclosure, and whether the track becomes clear at the actual reveal. Accept equivalent phrasings. Include blind and low-vision reviewers in the playback design and validation.</li>
+<li>Report clue retention and early disclosure as separate rates, with counts and disagreement. Also report important omissions and false withholding on clear scenes. Silence must not win because it never spoils anything, and an exhaustive plot recap must not win by answering every question.</li>
+</ol>
+<div class="note"><strong>What would count as progress?</strong> Better benchmark performance with the same writer and context cap, plus better clue retention without more early disclosure. If wider context helps the main score but harms the suspense audit, keep the retrieval result and fix the release check. No experiment has been run for this page.</div>
+</section>
+</article></main>
+<footer><a href="./">Back to the audio description index</a></footer>
+</body></html>
