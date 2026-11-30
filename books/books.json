@@ -1,7 +1,7 @@
 {
   "name": "Books",
   "version": 2,
-  "updated": "2026-11-11",
+  "updated": "2026-12-01",
   "categories": [
     "CS Fundamentals",
     "Systems CS",
@@ -512,6 +512,35 @@
       "companionUrl": "https://web.stanford.edu/~boyd/cvxbook/",
       "why": "The standard treatment of when optimization problems have global solutions and how to solve them efficiently. Especially useful for understanding convex losses, regularization, constrained models and duality.",
       "note": "Read chapters 2–5 for convex foundations and duality, then chapter 9 for unconstrained optimization. Neural-network training is generally nonconvex, but many of its tools begin here."
+    },
+    {
+      "slug": "introduction-to-applied-linear-algebra-boyd-vandenberghe",
+      "title": "Introduction to Applied Linear Algebra – Vectors, Matrices, and Least Squares",
+      "creator": "Stephen Boyd and Lieven Vandenberghe",
+      "year": 2018,
+      "edition": "Cambridge University Press, 2018",
+      "category": "ML Mathematics",
+      "topic": "Applied linear algebra and least squares",
+      "tags": [
+        "Linear algebra",
+        "Vectors",
+        "Matrices",
+        "Norms and distances",
+        "Linear systems",
+        "Least squares",
+        "Regression",
+        "Classification",
+        "Optimization",
+        "Machine learning foundations"
+      ],
+      "status": "To read",
+      "availability": "Free authorized full PDF (Stanford authors' site)",
+      "publisherUrl": "https://web.stanford.edu/~boyd/vmls/",
+      "pdfUrl": "https://web.stanford.edu/~boyd/vmls/vmls.pdf",
+      "companionUrl": "https://web.stanford.edu/~boyd/vmls/",
+      "why": "An application-oriented introduction to vectors, matrices and least squares, with examples connecting linear algebra to clustering, regression, classification and optimization. A practical foundation for deriving and implementing ML methods.",
+      "note": "Suggested first pass: vectors, norms and distances, matrix multiplication, linear independence, matrix inverses, and least-squares fitting and classification. The official site also provides lecture slides, videos, exercises and programming companions.",
+      "isbn": "9781316518960"
     }
   ]
 }
