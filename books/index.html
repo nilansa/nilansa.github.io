@@ -42,7 +42,9 @@
     .shelf-description{font:15px/1.6 Georgia,"Times New Roman",serif;color:var(--secondary);max-width:290px;margin:5px 0 0}
     .book-row{display:grid;grid-template-columns:minmax(0,1fr) 112px;column-gap:24px;padding:24px 0 28px;border-top:1px solid var(--rule)}
     .book-topic{font-size:11px;letter-spacing:.035em;color:var(--quiet);margin:0 0 7px}
-    .book-row h3{font:normal clamp(25px,3vw,38px)/1.16 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:0 0 7px}
+    .shelf-subheading{font-size:clamp(20px,2.4vw,29px);font-weight:600;letter-spacing:-.035em;margin:28px 0 14px;scroll-margin-top:35px}
+    .shelf-subsection{margin-bottom:30px}
+    .book-row h3,.book-row h4{font:normal clamp(25px,3vw,38px)/1.16 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:0 0 7px}
     .book-author{font-size:13px;color:var(--secondary);margin:0 0 12px}
     .book-reason{font-size:14px;color:var(--secondary);max-width:730px;line-height:1.65;margin:0 0 14px}
     .book-links{display:flex;flex-wrap:wrap;column-gap:22px;row-gap:7px}
@@ -148,11 +150,11 @@
     a.target="_blank";
     parent.appendChild(a);
   }
-  function makeRow(book){
+  function makeRow(book,nested){
     var row=textNode("article","book-row","");
     var main=textNode("div","book-main","");
     main.appendChild(textNode("p","book-topic",book.topic));
-    main.appendChild(textNode("h3",null,book.title));
+    main.appendChild(textNode(nested?"h4":"h3",null,book.title));
     main.appendChild(textNode("p","book-author",book.creator));
     if(book.why)main.appendChild(textNode("p","book-reason",book.why));
     var links=textNode("div","book-links","");
@@ -178,7 +180,7 @@
       var category=section.dataset.category;
       var all=catalog.filter(function(book){return book.category===category});
       var shown=all.filter(function(book){
-        var haystack=[book.title,book.creator,book.topic,book.why,(book.tags||[]).join(" ")].join(" ").toLocaleLowerCase();
+        var haystack=[book.title,book.creator,book.topic,book.subcategory,book.why,(book.tags||[]).join(" ")].join(" ").toLocaleLowerCase();
         return haystack.includes(q);
       });
       visibleTotal+=shown.length;
@@ -186,7 +188,17 @@
       var container=section.querySelector(".shelf-rows");
       container.replaceChildren();
       if(!all.length&&!q)container.appendChild(textNode("p","no-books","No books filed here yet."));
-      shown.forEach(function(book){container.appendChild(makeRow(book))});
+      var groups=Array.from(new Set(shown.map(function(book){return book.subcategory}).filter(Boolean)));
+      groups.forEach(function(group){
+        var subsection=textNode("section","shelf-subsection","");
+        var heading=textNode("h3","shelf-subheading",group);
+        heading.id=section.id+"-"+group.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+        subsection.setAttribute("aria-labelledby",heading.id);
+        subsection.appendChild(heading);
+        shown.filter(function(book){return book.subcategory===group}).forEach(function(book){subsection.appendChild(makeRow(book,true))});
+        container.appendChild(subsection);
+      });
+      shown.filter(function(book){return !book.subcategory}).forEach(function(book){container.appendChild(makeRow(book,false))});
       var count=document.querySelector('[data-count="'+category+'"]');
       if(count)count.textContent=String(all.length);
     });
