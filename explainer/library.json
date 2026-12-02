@@ -1,5 +1,80 @@
 [
   {
+    "id": "ire-a3-ann-viva-20261202",
+    "title": "IRE A3: Approximate Nearest Neighbors and Code Walkthrough",
+    "description": "Exact reference, HNSW, IVF-Flat, IVF-PQ, recall and QPS, plus 30 stops through the benchmark and report pipeline.",
+    "project": "IRE Assignment 3",
+    "category": "Study guide",
+    "tags": [
+      "IRE",
+      "ANN",
+      "Faiss",
+      "ASD-STE100"
+    ],
+    "url": "./explainers/ire-a3-ann-viva-2026-12-02.html",
+    "date": "2026-12-02",
+    "indexed_at": "2026-12-02T11:20:36.900+05:30"
+  },
+  {
+    "id": "paiec-pooling-20261202",
+    "title": "PAIEC: When Does Pooling Help Predict AI Correctness?",
+    "description": "The prediction task, label budget, pooling decision tree, a worked example, and checks for evaluating a new experiment.",
+    "project": "PAIEC",
+    "category": "Research explainer",
+    "tags": [
+      "PAIEC",
+      "calibration",
+      "Brier score",
+      "Bayesian pooling",
+      "ASD-STE100"
+    ],
+    "url": "./explainers/paiec-pooling-2026-12-02.html",
+    "date": "2026-12-02",
+    "indexed_at": "2026-12-02T11:20:36.899+05:30"
+  },
+  {
+    "id": "importance-sampling-lsh-20261129",
+    "title": "Importance Sampling — From Linear Regression to a Two-Layer Network",
+    "description": "A two-example derivation, the original LSH sampler, and where the cheap gradient proxy breaks.",
+    "project": "Efficient Training",
+    "category": "Research explainer",
+    "tags": [
+      "LSH",
+      "importance sampling"
+    ],
+    "url": "./explainers/importance-sampling-lsh.html",
+    "date": "2026-11-29",
+    "indexed_at": "2026-11-29T00:00:02+05:30"
+  },
+  {
+    "id": "audio-description-index-20261129",
+    "title": "Audio Description — Research Index",
+    "description": "What to narrate, when to narrate it, and how wider story context can help.",
+    "project": "Audio Description",
+    "category": "Research index",
+    "tags": [
+      "video",
+      "audio description"
+    ],
+    "url": "https://nilansa.github.io/explainer/audio-description/",
+    "date": "2026-11-29",
+    "indexed_at": "2026-11-29T00:00:01+05:30"
+  },
+  {
+    "id": "ire-endsem-last-day-20261125",
+    "title": "IRE Endsem — Five priorities and two mini-mocks",
+    "description": "A short study path for ranking, clicks, and A/B testing, with exact math and original scenario practice.",
+    "project": "IRE Endsem",
+    "category": "Study guide",
+    "tags": [
+      "IRE",
+      "exam prep"
+    ],
+    "url": "./ire-endsem-2026/last-day.html",
+    "date": "2026-11-25",
+    "indexed_at": "2026-11-25T00:00:00+05:30"
+  },
+  {
     "id": "ire-web-presentation-20261116",
     "title": "IRE Presentation — Frozen models. Better retrieval?",
     "description": "Twenty-page Queos Labs presentation on TOUR, ReFIT, TTT-Embed and coverage-aware feedback, with verified plots, one-minute speaker scripts and sentence-level sources.",
