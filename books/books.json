@@ -1,7 +1,7 @@
 {
   "name": "Books",
   "version": 2,
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "categories": [
     "CS Fundamentals",
     "Systems CS",
@@ -128,6 +128,61 @@
       "why": "Places mathematical ideas in their historical context."
     },
     {
+      "slug": "understanding-linear-algebra-austin",
+      "title": "Understanding Linear Algebra",
+      "creator": "David Austin",
+      "year": 2022,
+      "edition": "Open textbook; August 2026 update available",
+      "category": "ML Mathematics",
+      "subcategory": "Linear Algebra",
+      "topic": "Geometric and computational foundations of linear algebra",
+      "tags": [
+        "Linear algebra",
+        "Vectors",
+        "Matrices",
+        "Linear transformations",
+        "Eigenvectors",
+        "Least squares",
+        "PCA",
+        "SVD"
+      ],
+      "status": "To read",
+      "availability": "Free authorized full PDF (university repository) and online textbook",
+      "publisherUrl": "https://understandinglinearalgebra.org/home.html",
+      "pdfUrl": "https://scholarworks.gvsu.edu/books/26/",
+      "companionUrl": "https://understandinglinearalgebra.org/ula.html",
+      "why": "An approachable first course emphasizing geometric intuition, interactive diagrams and computation, with applications to image compression, PageRank, PCA and SVD.",
+      "note": "Start here. The university repository provides the PDF; the author’s website has the updated online edition."
+    },
+    {
+      "slug": "no-bullshit-guide-to-linear-algebra-savov",
+      "title": "No Bullshit Guide to Linear Algebra",
+      "creator": "Ivan Savov",
+      "year": 2017,
+      "edition": "Second edition",
+      "category": "ML Mathematics",
+      "subcategory": "Linear Algebra",
+      "topic": "Computational, geometric and theoretical linear algebra",
+      "tags": [
+        "Linear algebra",
+        "Vectors",
+        "Matrices",
+        "Projections",
+        "Vector spaces",
+        "Linear transformations",
+        "Eigenvectors",
+        "Matrix decompositions",
+        "SymPy"
+      ],
+      "status": "To read",
+      "availability": "Authorized free preview PDF only; full book is paid",
+      "publisherUrl": "https://minireference.com/blog/no-bs-linear-algebra-book/",
+      "pdfUrl": "https://minireference.com/static/excerpts/noBSLA_v2_preview.pdf",
+      "why": "A concise route from prerequisite mathematics to matrix calculations, geometric interpretations, abstract vector spaces and practical applications.",
+      "note": "Recommended as a beginner companion to Austin. The linked PDF is an extended preview, not the complete book.",
+      "isbn": "9780992001025"
+    },
+    {
       "slug": "linear-algebra-and-its-applications",
       "title": "Linear Algebra and Its Applications",
       "creator": "Gilbert Strang",
@@ -143,7 +198,8 @@
       "availability": "No verified free full PDF",
       "publisherUrl": "https://math.mit.edu/~gs/papers/papers.html",
       "pdfUrl": null,
-      "why": "A conceptual and applied introduction to linear algebra; the link is to the author's resources, not a free textbook copy."
+      "why": "A conceptual and applied introduction to linear algebra; the link is to the author's resources, not a free textbook copy.",
+      "subcategory": "Linear Algebra"
     },
     {
       "slug": "how-to-prove-it",
@@ -431,7 +487,8 @@
       "publisherUrl": "https://linear.axler.net/",
       "pdfUrl": "https://linear.axler.net/LADR4e.pdf",
       "why": "A rigorous second pass through linear algebra: understand linear operators, eigenvectors, inner products and SVD before relying on them in PCA, embeddings and low-rank methods.",
-      "note": "Focus after the basics on chapters 5–7 (eigenvalues, inner products, SVD); this is proof-oriented rather than a computational first course."
+      "note": "Focus after the basics on chapters 5–7 (eigenvalues, inner products, SVD); this is proof-oriented rather than a computational first course.",
+      "subcategory": "Linear Algebra"
     },
     {
       "slug": "calculus-gilbert-strang-open-textbook",
@@ -540,7 +597,8 @@
       "companionUrl": "https://web.stanford.edu/~boyd/vmls/",
       "why": "An application-oriented introduction to vectors, matrices and least squares, with examples connecting linear algebra to clustering, regression, classification and optimization. A practical foundation for deriving and implementing ML methods.",
       "note": "Suggested first pass: vectors, norms and distances, matrix multiplication, linear independence, matrix inverses, and least-squares fitting and classification. The official site also provides lecture slides, videos, exercises and programming companions.",
-      "isbn": "9781316518960"
+      "isbn": "9781316518960",
+      "subcategory": "Linear Algebra"
     }
   ]
 }
