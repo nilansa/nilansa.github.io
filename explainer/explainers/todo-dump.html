@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>To-do Dump · Explainer</title>
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font:1rem/1.55 system-ui,sans-serif}main{max-width:40rem;margin:auto;padding:1.25rem 1rem 3rem}h1{font-size:clamp(1.9rem,7vw,2.7rem);margin-bottom:.3rem}h2{font-size:1.25rem;margin-top:0}section{margin:1.25rem 0;border:1px solid GrayText;border-radius:1rem;padding:1rem}label{display:block;font-weight:650;margin:.7rem 0 .25rem}textarea,input,button{font:inherit}textarea,input{width:100%;padding:.7rem;border:1px solid GrayText;border-radius:.5rem}textarea{min-height:8rem;resize:vertical}button{padding:.5rem .8rem;min-height:44px;border:1px solid GrayText;border-radius:.5rem;cursor:pointer}button.primary{background:#1649a1;color:white;border-color:#1649a1}button:disabled{cursor:default}p{margin:.5rem 0}a{overflow-wrap:anywhere}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid Highlight;outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}output{font-size:2rem;font-variant-numeric:tabular-nums;font-weight:700}small{display:block}.minor{margin-top:2rem}.status{min-height:1.5em}
+</style>
+</head>
+<body><main>
+<a href="../">← Explainer index</a>
+<h1>To-do Dump</h1>
+<p>Get it out of your head. Pick one action. Give it 15 minutes.</p>
+<noscript><p>This page needs JavaScript to save notes and run the timer.</p></noscript>
+<section aria-labelledby="dump-heading"><h2 id="dump-heading">1. Dump it here</h2>
+<label for="dump">What’s on your mind?</label>
+<textarea id="dump" placeholder="One thought per line. Don’t sort yet."></textarea>
+</section>
+<section aria-labelledby="pick-heading"><h2 id="pick-heading">2. Pick one thing</h2>
+<label for="cue">When will you start?</label>
+<input id="cue" type="text" placeholder="Example: After I sit down at my desk">
+<label for="action">What will you do first?</label>
+<input id="action" type="text" placeholder="Example: Open the draft and write one paragraph">
+<label for="link">Link to start (optional)</label>
+<input id="link" type="url" inputmode="url" placeholder="https://…">
+<p><a id="open-link" hidden rel="noopener noreferrer" target="_blank">Open your link (new tab)</a></p>
+</section>
+<section aria-labelledby="focus-heading"><h2 id="focus-heading">3. Work for 15 minutes</h2>
+<p id="focus-target">Use the first action you wrote above.</p>
+<output id="clock" aria-label="Time remaining">15:00</output>
+<div class="row"><button class="primary" id="start" type="button">Start 15 minutes</button><button id="reset" type="button" disabled>Reset timer</button></div>
+<p class="status" id="timer-status" role="status"></p>
+<small>The timer does not set a phone reminder. Keep this page open. Background tabs or a locked phone may delay the display; this page makes no sound or notification.</small>
+</section>
+<p id="storage-status" role="status">Notes are saved in this browser, not uploaded or synced. Anyone using this browser profile may be able to see them. Avoid sensitive details.</p>
+<div class="minor"><button id="clear" type="button">Clear notes and timer</button></div>
+</main>
+<script>
+"use strict";
+const key="explainer.todo-dump.v1";
+const el=id=>document.getElementById(id);
+const fields=["dump","cue","action","link"];
+const storageWarning="This browser blocked saving. Notes will be lost when you close or reload the page.";
+let deadline=0, ticker=0;
+try {
+  const saved=JSON.parse(localStorage.getItem(key)||"{}");
+  for(const id of fields) if(typeof saved?.[id]==="string") el(id).value=saved[id];
+  const probe=key+".probe";
+  localStorage.setItem(probe,"1");
+  localStorage.removeItem(probe);
+} catch { el("storage-status").textContent=storageWarning; }
+function showPlan(){
+  const cue=el("cue").value.trim(), action=el("action").value.trim();
+  el("focus-target").textContent=action?(cue?"When "+cue+", do this: ":"Do this: ")+action:"Use the first action you wrote above.";
+  const link=el("open-link");
+  try {
+    const url=new URL(el("link").value.trim());
+    if(!["http:","https:"].includes(url.protocol)||url.username||url.password) throw new Error("Not a web link");
+    link.href=url.href; link.hidden=false;
+  } catch { link.removeAttribute("href"); link.hidden=true; }
+}
+function save(){
+  try {localStorage.setItem(key,JSON.stringify(Object.fromEntries(fields.map(id=>[id,el(id).value]))));}
+  catch {el("storage-status").textContent=storageWarning;}
+  showPlan();
+}
+function renderTimer(){
+  const seconds=deadline?Math.max(0,Math.ceil((deadline-Date.now())/1000)):900;
+  el("clock").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+  if(deadline&&seconds===0){
+    deadline=0; clearInterval(ticker);
+    el("start").disabled=false;
+    el("timer-status").textContent="Time’s up. Mark what you did, or pick your next action.";
+  }
+}
+function resetTimer(){
+  deadline=0;clearInterval(ticker);
+  el("start").disabled=false;el("reset").disabled=true;el("timer-status").textContent="";
+  renderTimer();
+}
+for(const id of fields) el(id).addEventListener("input",save);
+el("start").addEventListener("click",()=>{
+  deadline=Date.now()+900000;
+  el("start").disabled=true;el("reset").disabled=false;el("timer-status").textContent="Focus timer started.";
+  renderTimer();ticker=setInterval(renderTimer,250);
+});
+el("reset").addEventListener("click",resetTimer);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&deadline) renderTimer();});
+el("clear").addEventListener("click",()=>{
+  if(!window.confirm("Clear the saved notes and stop the timer?")) return;
+  for(const id of fields) el(id).value="";
+  try {localStorage.removeItem(key);}
+  catch {el("storage-status").textContent="Could not clear saved browser data. Clear this site’s storage in browser settings to remove saved notes.";}
+  resetTimer();showPlan();el("dump").focus();
+});
+showPlan();
+</script>
+</body>
+</html>
