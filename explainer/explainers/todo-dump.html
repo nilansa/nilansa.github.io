@@ -7,6 +7,7 @@
 <title>To-do Dump · Explainer</title>
 <style>
 :root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font:1rem/1.55 system-ui,sans-serif}main{max-width:40rem;margin:auto;padding:1.25rem 1rem 3rem}h1{font-size:clamp(1.9rem,7vw,2.7rem);margin-bottom:.3rem}h2{font-size:1.25rem;margin-top:0}section{margin:1.25rem 0;border:1px solid GrayText;border-radius:1rem;padding:1rem}label{display:block;font-weight:650;margin:.7rem 0 .25rem}textarea,input,button{font:inherit}textarea,input{width:100%;padding:.7rem;border:1px solid GrayText;border-radius:.5rem}textarea{min-height:8rem;resize:vertical}button{padding:.5rem .8rem;min-height:44px;border:1px solid GrayText;border-radius:.5rem;cursor:pointer}button.primary{background:#1649a1;color:white;border-color:#1649a1}button:disabled{cursor:default}p{margin:.5rem 0}a{overflow-wrap:anywhere}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid Highlight;outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}output{font-size:2rem;font-variant-numeric:tabular-nums;font-weight:700}small{display:block}.minor{margin-top:2rem}.status{min-height:1.5em}
+#items{padding-left:0;list-style:none}.item{border-top:1px solid GrayText;padding:.85rem 0}.item-heading{margin:.2rem 0;overflow-wrap:anywhere}.item[data-status="done"] .item-heading{text-decoration:line-through}.item label{margin-top:.5rem}.item select{font:inherit;min-height:44px;padding:.4rem;max-width:100%}.item-actions{margin-top:.5rem}
 </style>
 </head>
 <body><main>
@@ -27,6 +28,15 @@
 <input id="link" type="url" inputmode="url" placeholder="https://…">
 <p><a id="open-link" hidden rel="noopener noreferrer" target="_blank">Open your link (new tab)</a></p>
 </section>
+<section aria-labelledby="checklist-heading"><h2 id="checklist-heading">Checklist</h2>
+<p>Add individual tasks when you’re ready to sort your dump. Each task can have its own note, link, and status.</p>
+<form id="add-item"><label for="new-item">Task</label>
+<input id="new-item" type="text" required placeholder="Example: Read the first section">
+<p><button class="primary" type="submit">Add task</button></p></form>
+<p id="empty-items">No tasks yet.</p>
+<ul id="items" aria-label="Checklist items"></ul>
+<small>Checklist items stay in this browser. Dot can read them only if you share them separately.</small>
+</section>
 <section aria-labelledby="focus-heading"><h2 id="focus-heading">3. Work for 15 minutes</h2>
 <p id="focus-target">Use the first action you wrote above.</p>
 <output id="clock" aria-label="Time remaining">15:00</output>
@@ -35,7 +45,7 @@
 <small>The timer does not set a phone reminder. Keep this page open. Background tabs or a locked phone may delay the display; this page makes no sound or notification.</small>
 </section>
 <p id="storage-status" role="status">Notes are saved in this browser, not uploaded or synced. Anyone using this browser profile may be able to see them. Avoid sensitive details.</p>
-<div class="minor"><button id="clear" type="button">Clear notes and timer</button></div>
+<div class="minor"><button id="clear" type="button">Clear notes, checklist, and timer</button></div>
 </main>
 <script>
 "use strict";
@@ -43,29 +53,75 @@ const key="explainer.todo-dump.v1";
 const el=id=>document.getElementById(id);
 const fields=["dump","cue","action","link"];
 const storageWarning="This browser blocked saving. Notes will be lost when you close or reload the page.";
-let deadline=0, ticker=0;
+let deadline=0, ticker=0, items=[];
 try {
   const saved=JSON.parse(localStorage.getItem(key)||"{}");
   for(const id of fields) if(typeof saved?.[id]==="string") el(id).value=saved[id];
+  const allowed=["open","partial","done"];
+  if(Array.isArray(saved?.items)) items=saved.items.filter(item=>item&&typeof item.text==="string").map(item=>({
+    text:item.text, note:typeof item.note==="string"?item.note:"",
+    link:typeof item.link==="string"?item.link:"",
+    status:allowed.includes(item.status)?item.status:"open"
+  }));
   const probe=key+".probe";
   localStorage.setItem(probe,"1");
   localStorage.removeItem(probe);
 } catch { el("storage-status").textContent=storageWarning; }
+function showLink(link,value){
+  try {
+    const url=new URL(value.trim());
+    if(!["http:","https:"].includes(url.protocol)||url.username||url.password) throw new Error("Not a web link");
+    link.href=url.href;link.hidden=false;
+  } catch {link.removeAttribute("href");link.hidden=true;}
+}
 function showPlan(){
   const cue=el("cue").value.trim(), action=el("action").value.trim();
   el("focus-target").textContent=action?(cue?"When "+cue+", do this: ":"Do this: ")+action:"Use the first action you wrote above.";
-  const link=el("open-link");
-  try {
-    const url=new URL(el("link").value.trim());
-    if(!["http:","https:"].includes(url.protocol)||url.username||url.password) throw new Error("Not a web link");
-    link.href=url.href; link.hidden=false;
-  } catch { link.removeAttribute("href"); link.hidden=true; }
+  showLink(el("open-link"),el("link").value);
 }
 function save(){
-  try {localStorage.setItem(key,JSON.stringify(Object.fromEntries(fields.map(id=>[id,el(id).value]))));}
+  try {localStorage.setItem(key,JSON.stringify({...Object.fromEntries(fields.map(id=>[id,el(id).value])),items}));}
   catch {el("storage-status").textContent=storageWarning;}
   showPlan();
 }
+function renderItems(){
+  const list=el("items");
+  list.replaceChildren();el("empty-items").hidden=items.length>0;
+  const make=(tag,txt)=>{const node=document.createElement(tag);if(txt)node.textContent=txt;return node;};
+  items.forEach((item,index)=>{
+    const li=make("li");li.className="item";li.dataset.status=item.status;
+    const heading=make("h3",item.text||"Untitled task");heading.className="item-heading";li.append(heading);
+    const editor=make("details");editor.append(make("summary","Edit task, note or link"));
+    const field=(tag,label,key)=>{
+      const element=make(tag);element.id="item-"+index+"-"+key;element.value=item[key];
+      const title=make("label",label);title.htmlFor=element.id;editor.append(title,element);return element;
+    };
+    const title=field("input","Task","text");title.type="text";
+    const note=field("textarea","Note","note");note.rows=2;
+    const url=field("input","Link (optional)","link");url.type="url";url.inputMode="url";
+    const link=make("a","Open task link (new tab)");link.target="_blank";link.rel="noopener noreferrer";
+    showLink(link,item.link);
+    title.addEventListener("input",()=>{item.text=title.value;heading.textContent=item.text||"Untitled task";save();});
+    note.addEventListener("input",()=>{item.note=note.value;save();});
+    url.addEventListener("input",()=>{item.link=url.value;showLink(link,item.link);save();});
+    const select=make("select");select.id="item-"+index+"-status";
+    for(const [val,caption] of [["open","Open"],["partial","Partial"],["done","Done"]]){
+      const option=make("option",caption);option.value=val;select.append(option);
+    }
+    select.value=item.status;
+    select.addEventListener("change",()=>{item.status=select.value;li.dataset.status=select.value;save();});
+    const statusLabel=make("label","Status");statusLabel.htmlFor=select.id;
+    const remove=make("button","Remove task");remove.type="button";
+    remove.addEventListener("click",()=>{if(window.confirm("Remove this checklist task?")){items.splice(index,1);save();renderItems();el("new-item").focus();}});
+    const actions=make("div");actions.className="row item-actions";actions.append(link,remove);
+    editor.append(actions);li.append(statusLabel,select,editor);list.append(li);
+  });
+}
+el("add-item").addEventListener("submit",event=>{
+  event.preventDefault();const draft=el("new-item");const text=draft.value.trim();
+  if(!text)return;
+  items.push({text,note:"",link:"",status:"open"});draft.value="";save();renderItems();draft.focus();
+});
 function renderTimer(){
   const seconds=deadline?Math.max(0,Math.ceil((deadline-Date.now())/1000)):900;
   el("clock").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
@@ -89,13 +145,14 @@ el("start").addEventListener("click",()=>{
 el("reset").addEventListener("click",resetTimer);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&deadline) renderTimer();});
 el("clear").addEventListener("click",()=>{
-  if(!window.confirm("Clear the saved notes and stop the timer?")) return;
+  if(!window.confirm("Clear the saved notes and checklist, and stop the timer?")) return;
   for(const id of fields) el(id).value="";
+  el("new-item").value="";items=[];renderItems();
   try {localStorage.removeItem(key);}
   catch {el("storage-status").textContent="Could not clear saved browser data. Clear this site’s storage in browser settings to remove saved notes.";}
   resetTimer();showPlan();el("dump").focus();
 });
-showPlan();
+showPlan();renderItems();
 </script>
 </body>
 </html>
