@@ -13,11 +13,27 @@ li { margin: 0 0 16px; }
 a { color: #0645ad; text-decoration: underline; }
 a:visited { color: #551a8b; }
 time, .desc { color: #555; font-size: 0.9em; }
+
+.rsi-hub-entry{padding:14px 0;border-bottom:1px solid #dce3eb}
+.rsi-hub-entry p{margin:6px 0;color:#586779}
+.rsi-index-progress{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.88rem;color:#586779}
+.rsi-index-progress progress{width:170px;height:10px;accent-color:#23855a}
 </style>
 </head>
 <body>
 <h1>Index of HTML pages</h1>
 <ul>
+<li class="rsi-hub-entry">
+  <time datetime="2026-12-04">04 Dec 2026</time> —
+  <a href="./explainers/rsi-looped-transformers.html"><strong>Recursive Self-Improvement &amp; Looped Transformers</strong></a>
+  <p>A research tree, 2019–2026 conference papers, student-led and low-compute work, reproduction ideas, and a 37-task tracker.</p>
+  <div class="rsi-index-progress">
+    <span id="rsi-index-progress-label">Research tracker: 0 / 37 tasks complete</span>
+    <progress id="rsi-index-progress-bar" max="37" value="0"></progress>
+    <span id="rsi-index-milestone">70% checkpoint: 26 tasks</span>
+  </div>
+</li>
+
 <li><time datetime="2026-12-03">03 Dec 2026</time> — <a href="./explainers/todo-dump.html">To-do Dump and Focus Timer</a><div class="desc">Research queue, editable checklist, and a 15-minute focus timer. Personal notes stay in this browser.</div></li>
 <li><time datetime="2026-12-03">03 Dec 2026</time> — <a href="./explainers/competition-datasets-to-main-track.html">From Competition Data to Main-track Papers</a><div class="desc">Seven verified examples, a method to trace competition data, and January NLP deadlines.</div></li>
 <li><time datetime="2026-12-03">03 Dec 2026</time> — <a href="./explainers/how-to-write-an-ml-paper.html">How to Write an ML Paper</a><div class="desc">Eight paper templates, a claim-to-evidence workflow, a reusable checklist, and a PAIEC example.</div></li>
@@ -134,5 +150,27 @@ time, .desc { color: #555; font-size: 0.9em; }
 <li><time datetime="2026-10-11">11 Oct 2026</time> — <a href="https://nilansa.github.io/ire-project-2026/">Search-Induced Supervision</a>
 <div class="desc">An overview of the IRE project centered on search-induced supervision for information retrieval.</div></li>
 </ul>
+
+<script>
+(function(){
+  var key='rsi-looped-transformers-progress-v1';
+  var total=37;
+  var label=document.getElementById('rsi-index-progress-label');
+  var bar=document.getElementById('rsi-index-progress-bar');
+  var milestone=document.getElementById('rsi-index-milestone');
+  function render(){
+    var state={};
+    try{state=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
+    var done=Object.keys(state).filter(function(k){return state[k]===true;}).length;
+    done=Math.min(done,total);
+    var pct=Math.round(done/total*100);
+    if(label)label.textContent='Research tracker: '+done+' / '+total+' tasks complete ('+pct+'%)';
+    if(bar)bar.value=done;
+    if(milestone)milestone.textContent=done>=26?'70% checkpoint reached':'70% checkpoint: 26 tasks';
+  }
+  render();
+  window.addEventListener('storage',render);
+})();
+</script>
 </body>
 </html>
