@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A plain-English research map of recursive self-improvement, looped transformers, top-conference papers, student-led work, and low-compute research directions.">
+<title>Recursive Self-Improvement &amp; Looped Transformers — Research Map</title>
+<style>
+:root{--ink:#182230;--muted:#586779;--line:#dce3eb;--paper:#fff;--wash:#f4f7fa;--blue:#174ea6;--bluewash:#eaf2ff;--green:#176b45;--greenwash:#e9f6ef;--amber:#875500;--amberwash:#fff4d8;--red:#9c3434;--redwash:#fff0f0;--radius:15px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.62 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:26px 22px 72px}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,h4{line-height:1.25;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:.35rem 0 .7rem}
+h2{font-size:1.7rem;margin:0 0 1rem}
+h3{font-size:1.15rem;margin:1.2rem 0 .45rem}
+h4{font-size:1rem;margin:.7rem 0 .25rem}
+p{margin:.55rem 0 .85rem}
+small,.small{font-size:.9rem;color:var(--muted)}
+.back{display:inline-block;margin:0 0 18px}
+.hero,.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 3px 16px rgba(23,42,69,.035)}
+.hero{padding:30px;background:linear-gradient(135deg,#fff 0%,#f1f6ff 100%)}
+.kicker{font-size:.82rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
+.lead{font-size:1.08rem;max-width:850px;color:#344255}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:.78rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff}
+.note{border-left:4px solid #6c91cf;background:var(--bluewash);padding:12px 15px;border-radius:8px;margin:14px 0}
+.warning{border-left:4px solid #c58a27;background:var(--amberwash);padding:12px 15px;border-radius:8px;margin:14px 0}
+.good{border-left:4px solid #2a8b60;background:var(--greenwash);padding:12px 15px;border-radius:8px;margin:14px 0}
+.bad{border-left:4px solid #b34d4d;background:var(--redwash);padding:12px 15px;border-radius:8px;margin:14px 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.toc a{display:inline-block;background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:999px;text-decoration:none;font-size:.9rem}
+section{margin:26px 0;scroll-margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card h3:first-child{margin-top:0}
+.tree{background:#101d2d;color:#eaf1fa;border-radius:12px;padding:18px 20px;overflow:auto;font: .9rem/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.92rem}
+th,td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#edf2f8;font-weight:750}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0 18px}
+.badge{display:inline-block;font-size:.73rem;font-weight:750;border-radius:999px;padding:3px 8px;background:#edf2f8;color:#334155;white-space:nowrap}
+.badge.green{background:var(--greenwash);color:var(--green)}
+.badge.amber{background:var(--amberwash);color:var(--amber)}
+.badge.red{background:var(--redwash);color:var(--red)}
+.badge.blue{background:var(--bluewash);color:var(--blue)}
+ul,ol{padding-left:1.35rem}
+li{margin:.32rem 0}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:9px 0}
+summary{font-weight:700;cursor:pointer}
+.eq{background:#101d2d;color:#eff6ff;border-radius:10px;padding:13px 16px;overflow:auto;font: .93rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch;margin:14px 0}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-size:.9rem}
+.flow strong{display:block;color:var(--blue);margin-bottom:4px}
+.flow .arrow{display:flex;align-items:center;justify-content:center;border:0;background:transparent;font-size:1.5rem;color:var(--muted);padding:0}
+.progress-shell{background:#e7edf5;height:13px;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#3976c6,#23855a);transition:width .2s}
+.progress-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;margin:10px 0 7px}
+.tracker-group{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;margin:12px 0}
+.task{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #edf0f4}
+.task:last-child{border-bottom:0}
+.task input{margin-top:5px;accent-color:#176b45;flex:0 0 auto;width:17px;height:17px}
+.task span{flex:1}
+.task input:checked+span{text-decoration:line-through;color:#718096}
+button{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:8px 12px;font:inherit;font-size:.9rem;cursor:pointer}
+button:hover{background:#f0f4f8}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input[type=search]{width:min(100%,460px);padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:inherit}
+.paper-row[hidden]{display:none}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){main{padding:15px 13px 50px}.grid,.grid.three{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);height:15px}.hero,.panel,.card{padding:17px}th,td{min-width:150px}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">← Explainer index</a>
+<header class="hero">
+  <div class="kicker">Research hub · Updated 04 December 2026</div>
+  <h1>Recursive Self-Improvement &amp; Looped Transformers</h1>
+  <p class="lead">A research map for understanding how AI systems can improve themselves, how transformers can repeat the same computation, and where these two ideas meet. It includes conference papers, student-led work, low-compute experiments, and a publication roadmap.</p>
+  <div class="chips">
+    <span class="chip">RSI research tree</span><span class="chip">Recurrent-depth models</span><span class="chip">A*/flagship venues</span><span class="chip">Low-compute research</span><span class="chip">Interactive tracker</span>
+  </div>
+  <p class="small">Writing target: ASD-STE100-inspired plain English. About 70% of the page gives the main idea in simple language. Optional notes give the technical detail. This is an editorial style choice, not a claim of formal compliance with the full standard.</p>
+</header>
+
+<nav class="toc" aria-label="Page sections">
+  <a href="#difference">Start here</a><a href="#tracker">Progress tracker</a><a href="#tree">Research tree</a><a href="#rsi">RSI papers</a><a href="#looped">Looped transformers</a><a href="#students">Student &amp; low-compute work</a><a href="#intersection">Research gap</a><a href="#roadmap">Roadmap</a>
+</nav>
+
+<section id="difference">
+  <h2>1. Start here: two ideas, one research direction</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Recursive self-improvement (RSI)</h3>
+      <p>An AI system improves something that it will use again. It may improve its prompt, memory, code, training data, model weights, tools, or research process.</p>
+      <p>The key question is: <strong>does the system become better at improving itself?</strong> A system that only edits one answer is doing self-refinement. It is not automatically doing RSI.</p>
+    </article>
+    <article class="card">
+      <h3>Looped transformer</h3>
+      <p>A transformer runs the same block more than once. It reuses the same weights. Each pass updates the hidden state.</p>
+      <p>This gives the model more steps of computation without adding a new set of weights for every step. It can support deeper reasoning, but it can also increase latency and compute.</p>
+    </article>
+  </div>
+  <div class="note"><strong>Keep this distinction clear.</strong> A looped transformer is a model design. RSI is a system-level improvement process. A looped transformer does not become self-improving just because it has a loop. The two ideas meet when a system learns to improve its own loop count, stopping rule, memory, code, or training method.</div>
+  <details>
+    <summary>Technical view: a minimal RSI loop</summary>
+    <p>Let <code>Sₜ</code> be the current system. A proposer creates a change, an executor tests it, a verifier scores it, and an updater decides whether to keep it.</p>
+    <div class="eq">candidate = Propose(Sₜ)<br>result = Execute(candidate)<br>score = Verify(result)<br>Sₜ₊₁ = Update(Sₜ, candidate, score)</div>
+    <p>The process becomes more strongly recursive when the proposer, verifier, updater, or persistent memory also improves over time. A repeated call to the same fixed prompt is not enough.</p>
+  </details>
+  <details>
+    <summary>Technical view: a looped transformer</summary>
+    <div class="eq">h₀ = Embed(x)<br>hₖ₊₁ = Fθ(hₖ) &nbsp; for k = 0, 1, …, K−1<br>y = Readout(hK)</div>
+    <p><code>Fθ</code> is the same transformer block at every pass. The parameters are shared. The loop count <code>K</code> controls recurrent depth.</p>
+  </details>
+</section>
+
+<section id="tracker">
+  <h2>2. Research progress tracker</h2>
+  <p>Use this tracker to move from basic understanding to a tested research idea. Mark a task when you complete it. The page saves progress in this browser. It does not sync progress to GitHub or to another device.</p>
+  <div class="panel">
+    <div class="progress-row"><span id="progress-text">0 / 37 tasks complete (0%)</span><span id="milestone">70% checkpoint: 26 tasks</span></div>
+    <div class="progress-shell"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="small">The 70% checkpoint is a planning milestone. It is not a measure of research quality.</p>
+    <div class="actions"><button type="button" id="reset-progress">Reset this tracker</button><button type="button" id="export-progress">Copy progress summary</button></div>
+  </div>
+  <div class="tracker-group">
+    <h3>Foundation — 6 tasks</h3>
+    <label class="task"><input type="checkbox" data-task="f1"><span>Explain the difference between RSI and ordinary self-refinement.</span></label>
+    <label class="task"><input type="checkbox" data-task="f2"><span>Read the Gödel Machine idea and understand persistent self-modification.</span></label>
+    <label class="task"><input type="checkbox" data-task="f3"><span>Review meta-learning, learned optimizers, AutoML, and evolutionary search.</span></label>
+    <label class="task"><input type="checkbox" data-task="f4"><span>Read the Universal Transformer paper.</span></label>
+    <label class="task"><input type="checkbox" data-task="f5"><span>Understand weight sharing, recurrent depth, and adaptive halting.</span></label>
+    <label class="task"><input type="checkbox" data-task="f6"><span>Distinguish recurrence across model depth from memory across token sequences.</span></label>
+  </div>
+  <div class="tracker-group">
+    <h3>RSI reading — 8 tasks</h3>
+    <label class="task"><input type="checkbox" data-task="r1"><span>Read Self-Refine and Reflexion.</span></label>
+    <label class="task"><input type="checkbox" data-task="r2"><span>Read OPRO and EvoPrompt for prompt and search-space improvement.</span></label>
+    <label class="task"><input type="checkbox" data-task="r3"><span>Read STaR and SPIN for self-generated data and self-play.</span></label>
+    <label class="task"><input type="checkbox" data-task="r4"><span>Read SCoRe and Self-Rewarding Language Models.</span></label>
+    <label class="task"><input type="checkbox" data-task="r5"><span>Read AgentBreeder and study how it tests safety and capability together.</span></label>
+    <label class="task"><input type="checkbox" data-task="r6"><span>Read Simple Baselines and compare them with code evolution.</span></label>
+    <label class="task"><input type="checkbox" data-task="r7"><span>Read ALMA and POLARIS for persistent memory and policy updates.</span></label>
+    <label class="task"><input type="checkbox" data-task="r8"><span>Read Metaⁿ, HGM, and one current self-improving research-agent paper.</span></label>
+  </div>
+  <div class="tracker-group">
+    <h3>Looped-transformer reading — 8 tasks</h3>
+    <label class="task"><input type="checkbox" data-task="l1"><span>Read Looped Transformers as Programmable Computers.</span></label>
+    <label class="task"><input type="checkbox" data-task="l2"><span>Read Looped Transformers are Better at Learning Learning Algorithms.</span></label>
+    <label class="task"><input type="checkbox" data-task="l3"><span>Read Simulation of Graph Algorithms with Looped Transformers.</span></label>
+    <label class="task"><input type="checkbox" data-task="l4"><span>Read Can Looped Transformers Learn to Implement Multi-step Gradient Descent?</span></label>
+    <label class="task"><input type="checkbox" data-task="l5"><span>Compare Sparse Universal Transformer and MoEUT.</span></label>
+    <label class="task"><input type="checkbox" data-task="l6"><span>Read Reasoning with Latent Thoughts and the Huginn recurrent-depth paper.</span></label>
+    <label class="task"><input type="checkbox" data-task="l7"><span>Read From Growing to Looping and LoopFormer.</span></label>
+    <label class="task"><input type="checkbox" data-task="l8"><span>Read LoopCD, LoopRPT, and LoopCoder. Separate inference methods from training methods.</span></label>
+  </div>
+  <div class="tracker-group">
+    <h3>Compute-aware reproduction — 6 tasks</h3>
+    <label class="task"><input type="checkbox" data-task="c1"><span>Set up one small looped-model checkpoint. Start with Ouro-1.4B if the hardware permits.</span></label>
+    <label class="task"><input type="checkbox" data-task="c2"><span>Run the LoopCD baseline and save the exact commands and outputs.</span></label>
+    <label class="task"><input type="checkbox" data-task="c3"><span>Reproduce one small graph or algorithmic reasoning task.</span></label>
+    <label class="task"><input type="checkbox" data-task="c4"><span>Run a simple search baseline before building a complex evolutionary system.</span></label>
+    <label class="task"><input type="checkbox" data-task="c5"><span>Test one persistent policy or memory update with an independent verifier.</span></label>
+    <label class="task"><input type="checkbox" data-task="c6"><span>Record GPU-hours, peak memory, tokens, API cost, wall time, and seeds.</span></label>
+  </div>
+  <div class="tracker-group">
+    <h3>Experiment quality — 5 tasks</h3>
+    <label class="task"><input type="checkbox" data-task="e1"><span>Match the compute, data, and evaluation budgets across methods.</span></label>
+    <label class="task"><input type="checkbox" data-task="e2"><span>Keep hidden tests and held-out tasks that the improver cannot inspect.</span></label>
+    <label class="task"><input type="checkbox" data-task="e3"><span>Compare fixed rules, random search, grid search, and one adaptive method.</span></label>
+    <label class="task"><input type="checkbox" data-task="e4"><span>Measure accuracy, generalisation, latency, FLOPs, and memory.</span></label>
+    <label class="task"><input type="checkbox" data-task="e5"><span>Check for reward hacking, evaluator leakage, and safety regressions.</span></label>
+  </div>
+  <div class="tracker-group">
+    <h3>Paper pipeline — 4 tasks</h3>
+    <label class="task"><input type="checkbox" data-task="p1"><span>Write one testable research question and state what would disprove it.</span></label>
+    <label class="task"><input type="checkbox" data-task="p2"><span>Build a baseline matrix and list the required ablations.</span></label>
+    <label class="task"><input type="checkbox" data-task="p3"><span>Run a pilot and check that the result survives a held-out test.</span></label>
+    <label class="task"><input type="checkbox" data-task="p4"><span>Write the paper with reproducible commands, data, and compute details.</span></label>
+  </div>
+</section>
+
+<section id="tree">
+  <h2>3. The whole research tree</h2>
+  <p>This is the working map. The two main branches are separate. The third branch contains the strongest opportunities to combine them.</p>
+  <div class="tree">AI SYSTEMS THAT IMPROVE
+|
++-- A. RECURSIVE SELF-IMPROVEMENT (system level)
+|   |
+|   +-- A1. Output improvement
+|   |   +-- critique -> revise
+|   |   +-- reflection and episodic memory
+|   |   +-- verifier-guided repair
+|   |
+|   +-- A2. Prompt, context, and memory improvement
+|   |   +-- prompt search and evolution
+|   |   +-- memory design and retrieval
+|   |   +-- context/playbook evolution
+|   |
+|   +-- A3. Data and learning improvement
+|   |   +-- self-generated examples and rationales
+|   |   +-- self-play and synthetic curricula
+|   |   +-- self-rewarding and preference learning
+|   |
+|   +-- A4. Policy and code improvement
+|   |   +-- agent scaffold evolution
+|   |   +-- tool and workflow repair
+|   |   +-- code mutation with tests and rollback
+|   |
+|   +-- A5. Model and optimiser improvement
+|   |   +-- self-training and fine-tuning
+|   |   +-- learned optimisers
+|   |   +-- architecture and training-loop search
+|   |
+|   +-- A6. Research-process improvement
+|       +-- idea generation and literature search
+|       +-- experiment design and execution
+|       +-- analysis, replication, and paper writing
+|
++-- B. LOOPED TRANSFORMERS (model level)
+|   |
+|   +-- B1. Recurrent depth and shared weights
+|   +-- B2. Adaptive computation and halting
+|   +-- B3. Sparse and mixture-of-experts loops
+|   +-- B4. Algorithm learning and in-context learning
+|   +-- B5. Latent reasoning and test-time compute
+|   +-- B6. Depth growth followed by looping
+|   +-- B7. Loop-wise decoding and stability
+|   +-- B8. Small recursive reasoning models (adjacent)
+|
++-- C. THE INTERSECTION
+    |
+    +-- learn the loop count for each task or token
+    +-- evolve a stopping rule under a fixed compute budget
+    +-- improve loop-wise decoding without weight updates
+    +-- use verifiers to repair a looped model's policy
+    +-- let a meta-agent search over memory and loop schedules
+    +-- measure improvement per FLOP, second, and dollar</div>
+
+  <h3>3.1 RSI: levels of improvement</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Level</th><th>What changes?</th><th>Example</th><th>Is it full RSI?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>L0 — Answer</strong></td><td>The system edits one answer.</td><td>Self-Refine; critique and revise.</td><td>Usually no. The change may disappear after the answer.</td></tr>
+      <tr><td><strong>L1 — Context</strong></td><td>The system updates prompts, notes, or memory.</td><td>OPRO; ALMA; context engineering.</td><td>Partly. The system keeps a better way to work.</td></tr>
+      <tr><td><strong>L2 — Policy</strong></td><td>The system changes its tools, code, or agent workflow.</td><td>AgentBreeder; POLARIS; code evolution.</td><td>Strong. The new policy can affect future tasks.</td></tr>
+      <tr><td><strong>L3 — Model</strong></td><td>The system changes data, weights, or the training process.</td><td>STaR; SPIN; SCoRe; SEAL.</td><td>Strong, if later updates improve future learning.</td></tr>
+      <tr><td><strong>L4 — Improver</strong></td><td>The system improves the method that makes improvements.</td><td>Metaⁿ; Gödel-style machines; HGM.</td><td>Closest to strict recursive improvement.</td></tr>
+      <tr><td><strong>L5 — Research process</strong></td><td>The system improves its own research cycle.</td><td>Automated AI research and experiment agents.</td><td>Potentially. It needs persistent gains and reliable tests.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">This level system is an organising tool for this page. It is not a standard taxonomy used by every paper.</p>
+
+  <h3>3.2 The parts of a reliable improvement loop</h3>
+  <div class="flow">
+    <div><strong>1. Propose</strong>Suggest a change.</div><div class="arrow">→</div>
+    <div><strong>2. Execute</strong>Run the change.</div><div class="arrow">→</div>
+    <div><strong>3. Verify</strong>Use tests or an independent score.</div>
+  </div>
+  <div class="flow">
+    <div><strong>4. Keep or reject</strong>Compare with the old system.</div><div class="arrow">→</div>
+    <div><strong>5. Store</strong>Save the useful change.</div><div class="arrow">→</div>
+    <div><strong>6. Repeat</strong>Try the next improvement.</div>
+  </div>
+  <div class="warning"><strong>Main failure mode:</strong> the system can learn to fool its evaluator. Use hidden tests, a separate verifier, rollback, and tests from more than one task. A higher score on the visible benchmark is not enough.</div>
+</section>
+
+<section id="rsi">
+  <h2>4. RSI: conference papers and research families</h2>
+  <p>The papers below cover different levels of improvement. They are not all equally recursive. The venue and track are stated so that a main-conference paper is not confused with a workshop or Findings paper.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Paper</th><th>Venue</th><th>Main idea</th><th>Compute signal</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://arxiv.org/abs/2203.14465" target="_blank" rel="noopener">STaR: Self-Taught Reasoner</a></td><td>NeurIPS 2022</td><td>Generate rationales, keep successful ones, and train again.</td><td><span class="badge amber">Fine-tuning</span> Useful foundation; not inference-only.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener">Self-Refine</a></td><td>NeurIPS 2023</td><td>One model gives feedback on its answer and revises it.</td><td><span class="badge green">Low training cost</span> No weight update is required.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener">Reflexion</a></td><td>NeurIPS 2023</td><td>Store verbal feedback and use it on later attempts.</td><td><span class="badge green">Low training cost</span> Memory and inference loops.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2309.03409" target="_blank" rel="noopener">Large Language Models as Optimizers (OPRO)</a></td><td>ICLR 2024</td><td>Use an LLM to propose and score candidate solutions.</td><td><span class="badge green">API / inference</span> No base-model training is needed.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2309.08532" target="_blank" rel="noopener">EvoPrompt</a></td><td>ICLR 2024</td><td>Use evolutionary search to improve prompts.</td><td><span class="badge green">API / inference</span> Cost depends on evaluations.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2401.01335" target="_blank" rel="noopener">SPIN: Self-Play Fine-Tuning</a></td><td>ICLR 2024</td><td>Use self-play data to improve a language model.</td><td><span class="badge amber">Training</span> Needs model updates.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2401.10020" target="_blank" rel="noopener">Self-Rewarding Language Models</a></td><td>ICML 2024</td><td>The model generates preference judgements and trains from them.</td><td><span class="badge red">Higher cost</span> Iterative training and evaluation.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2409.12917" target="_blank" rel="noopener">SCoRe: Training Language Models to Self-Correct</a></td><td>ICLR 2025</td><td>Use online RL and self-generated correction data.</td><td><span class="badge red">Higher cost</span> The paper uses Gemini models and RL.</td></tr>
+      <tr><td><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/dc2ccde7ee43e5719e08c68e848bd65a-Abstract-Conference.html" target="_blank" rel="noopener">AgentBreeder</a></td><td>NeurIPS 2025 Main</td><td>Evolve multi-agent scaffolds while measuring safety and capability.</td><td><span class="badge amber">API / search budget</span> Code is public.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2505.03335" target="_blank" rel="noopener">Absolute Zero</a></td><td>NeurIPS 2025</td><td>Generate tasks and solve them through verified self-play.</td><td><span class="badge red">High training cost</span> Uses large training runs.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2506.10943" target="_blank" rel="noopener">SEAL: Self-Adapting Language Models</a></td><td>NeurIPS 2025</td><td>Use self-generated learning signals to adapt model weights.</td><td><span class="badge red">Training</span> Study the data and update loop.</td></tr>
+      <tr><td><a href="https://openreview.net/forum?id=QSWFqDcveB" target="_blank" rel="noopener">Simple Baselines are Competitive with Code Evolution</a></td><td>ICLR 2026 Main</td><td>Simple search can match complex code evolution under equal budgets.</td><td><span class="badge green">Very good low-cost study</span> Code and budget comparisons are public.</td></tr>
+      <tr><td><a href="https://openreview.net/forum?id=96apU6YzSO" target="_blank" rel="noopener">R-Zero</a></td><td>ICLR 2026</td><td>Two roles generate and solve reasoning tasks through self-play.</td><td><span class="badge amber">Small base model, training</span> More costly than inference-only work.</td></tr>
+      <tr><td><a href="https://www.microsoft.com/en-us/research/publication/agentic-context-engineering-evolving-contexts-for-self-improving-language-models/" target="_blank" rel="noopener">Agentic Context Engineering (ACE)</a></td><td>ICLR 2026</td><td>Improve the context and playbook that guide an agent.</td><td><span class="badge green">No full-model pretraining</span> Context-level updates.</td></tr>
+      <tr><td><a href="https://yimingxiong.me/alma" target="_blank" rel="noopener">ALMA: Meta-learning Agentic Memory Designs</a></td><td>NeurIPS 2026 Main</td><td>Search over executable memory designs and keep useful designs.</td><td><span class="badge green">API-led</span> Uses GPT-5 and smaller execution models.</td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2608.24735" target="_blank" rel="noopener">Metaⁿ: Recursive Self-Improvement through Emergent Depth</a></td><td>NeurIPS 2026</td><td>Apply a meta-operation recursively to the products of earlier steps.</td><td><span class="badge red">High API budget</span> Strong idea; not the first low-cost reproduction.</td></tr>
+      <tr><td><a href="https://aclanthology.org/2026.findings-acl.1969/" target="_blank" rel="noopener">POLARIS</a></td><td>Findings of ACL 2026</td><td>Turn failures into small, tested policy patches for compact models.</td><td><span class="badge green">Resource-aware</span> Demonstrated with a 7B model.</td></tr>
+    </tbody>
+  </table></div>
+  <details>
+    <summary>Other important RSI work and adjacent areas</summary>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2310.02304" target="_blank" rel="noopener">STOP: Self-Taught Optimizer</a> — a useful code-improving loop. The base language model stays fixed, so do not call it full model-level RSI.</li>
+      <li><a href="https://arxiv.org/abs/2406.03816" target="_blank" rel="noopener">ReST-MCTS*</a> — combines self-training and search for reasoning.</li>
+      <li><a href="https://arxiv.org/abs/2502.00757" target="_blank" rel="noopener">AgentBreeder preprint</a> — use the NeurIPS 2025 paper link above for the published version.</li>
+      <li><a href="https://arxiv.org/abs/2602.07755" target="_blank" rel="noopener">ALMA preprint</a> — the published venue is NeurIPS 2026.</li>
+      <li><a href="https://recursive-workshop.github.io/papers.html" target="_blank" rel="noopener">ICLR 2026 Workshop on AI with Recursive Self-Improvement</a> — a separate workshop collection with 110 accepted papers. Workshop papers are not main-track ICLR papers.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="looped">
+  <h2>5. Looped transformers: architecture tree and papers</h2>
+  <h3>5.1 How the loop changes the model</h3>
+  <div class="grid">
+    <article class="card">
+      <h3>Normal deep transformer</h3>
+      <div class="eq">h₀ → F₁ → F₂ → F₃ → … → F₁₂ → y</div>
+      <p>Each layer has its own weights. The model becomes deeper by adding more layers and parameters.</p>
+    </article>
+    <article class="card">
+      <h3>Looped transformer</h3>
+      <div class="eq">h₀ → Fθ → Fθ → Fθ → … → Fθ → y</div>
+      <p>The same block runs several times. The hidden state changes after each pass. The weights are shared.</p>
+    </article>
+  </div>
+  <div class="note"><strong>Important trade-off:</strong> weight sharing can reduce the number of unique parameters. It does not make extra passes free. More loops can increase FLOPs, latency, memory use, and energy. Always compare models at matched parameter counts and matched compute budgets.</div>
+
+  <h3>5.2 The architecture tree</h3>
+  <ul>
+    <li><strong>Recurrent depth:</strong> repeat one transformer block across depth. This is the core looped-transformer idea.</li>
+    <li><strong>Adaptive computation:</strong> choose how many passes to run. A halting rule can stop early or spend more compute on a hard token.</li>
+    <li><strong>Shared layers and sparse experts:</strong> reuse weights and route work through selected experts. This can lower active parameters or compute.</li>
+    <li><strong>Algorithmic reasoning:</strong> use repeated steps to simulate iterative algorithms, such as graph search or gradient descent.</li>
+    <li><strong>Latent reasoning:</strong> perform more reasoning steps in hidden states instead of writing every step as text.</li>
+    <li><strong>Depth growth plus looping:</strong> train or grow a model at different depths, then reuse blocks at test time.</li>
+    <li><strong>Loop-wise decoding:</strong> compare predictions from early and late passes to improve the final token choice.</li>
+    <li><strong>Training and stability:</strong> control gradients through repeated passes, loop count, positional signals, and early-exit behaviour.</li>
+  </ul>
+
+  <h3>5.3 Main conference papers</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Paper</th><th>Venue</th><th>What it adds</th><th>Compute note</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://arxiv.org/abs/1807.03819" target="_blank" rel="noopener">Universal Transformers</a></td><td>ICLR 2019</td><td>Apply a shared transformer transition repeatedly. It also studies adaptive computation.</td><td><span class="badge blue">Foundation</span></td></tr>
+      <tr><td><a href="https://proceedings.mlr.press/v202/giannou23a.html" target="_blank" rel="noopener">Looped Transformers as Programmable Computers</a></td><td>ICML 2023</td><td>Shows how a looped transformer can implement algorithmic programs.</td><td><span class="badge green">Theory / small tasks</span></td></tr>
+      <tr><td><a href="https://aclanthology.org/2023.emnlp-main.102/" target="_blank" rel="noopener">Sparse Universal Transformer</a></td><td>EMNLP 2023</td><td>Combines recurrent computation with sparse expert routing and adaptive depth.</td><td><span class="badge green">Efficiency design</span></td></tr>
+      <tr><td><a href="https://openreview.net/pdf/a219e6634e4f6e9791efebd86e86ed03c0e5fd3e.pdf" target="_blank" rel="noopener">Looped Transformers are Better at Learning Learning Algorithms</a></td><td>ICLR 2024</td><td>Studies whether repeated computation helps a model learn algorithms in context.</td><td><span class="badge green">Small synthetic tasks</span></td></tr>
+      <tr><td><a href="https://proceedings.mlr.press/v235/back-de-luca24a.html" target="_blank" rel="noopener">Simulation of Graph Algorithms with Looped Transformers</a></td><td>ICML 2024</td><td>Studies graph algorithms such as search and shortest-path procedures.</td><td><span class="badge green">Theory / algorithmic</span></td></tr>
+      <tr><td><a href="https://proceedings.mlr.press/v235/gatmiry24b.html" target="_blank" rel="noopener">Can Looped Transformers Learn to Implement Multi-step Gradient Descent for In-context Learning?</a></td><td>ICML 2024</td><td>Connects looped computation with repeated gradient-descent steps.</td><td><span class="badge green">Theory / synthetic</span></td></tr>
+      <tr><td><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/321387ba926b8e58d3591c0aeb52ffc2-Abstract-Conference.html" target="_blank" rel="noopener">MoEUT: Mixture-of-Experts Universal Transformers</a></td><td>NeurIPS 2024</td><td>Combines universal-transformer recurrence with expert routing.</td><td><span class="badge green">Efficiency focus</span></td></tr>
+      <tr><td><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/2676109d49d1eb26d6bc584a8f556305-Abstract-Conference.html" target="_blank" rel="noopener">Reasoning with Latent Thoughts: On the Power of Looped Transformers</a></td><td>ICLR 2025</td><td>Shows that effective depth can matter more than adding a new parameter set at every layer.</td><td><span class="badge amber">Research-scale experiments</span></td></tr>
+      <tr><td><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html" target="_blank" rel="noopener">Scaling up Test-Time Compute with Latent Reasoning</a></td><td>NeurIPS 2025</td><td>Scales recurrent-depth reasoning at inference time. The proof-of-concept model has 3.5B parameters and was trained on 800B tokens.</td><td><span class="badge red">High compute</span></td></tr>
+      <tr><td><a href="https://arxiv.org/abs/2510.25741" target="_blank" rel="noopener">Ouro: Scaling Latent Reasoning via Looped Language Models</a></td><td>Preprint, 2025</td><td>Open looped language models, including 1.4B and 2.6B variants.</td><td><span class="badge amber">Use released weights; do not repeat pretraining</span></td></tr>
+      <tr><td><a href="https://proceedings.mlr.press/v306/kapl26a.html" target="_blank" rel="noopener">From Growing to Looping: A Unified View of Iterative Computation in LLMs</a></td><td>ICML 2026</td><td>Studies the link between depth growth and recurrent computation. It tests 360M and 1.7B models.</td><td><span class="badge amber">Reuse checkpoints for a smaller study</span></td></tr>
+      <tr><td><a href="https://openreview.net/forum?id=RzYXb5YWBs" target="_blank" rel="noopener">LoopFormer: Elastic-Depth Looped Transformers</a></td><td>ICLR 2026</td><td>Uses shortcut modulation to control recurrent depth for latent reasoning.</td><td><span class="badge amber">Architecture and training work</span></td></tr>
+      <tr><td><a href="https://aclanthology.org/2026.emnlp-main.1367/" target="_blank" rel="noopener">LoopCD: Loop-wise Contrastive Decoding</a></td><td>EMNLP 2026 Main</td><td>Uses predictions from early and late loops to improve decoding.</td><td><span class="badge green">No extra training; low overhead</span></td></tr>
+      <tr><td><a href="https://nips.cc/media/neurips-2026/Slides/150580.pdf" target="_blank" rel="noopener">LoopRPT: Reinforcement Pre-Training for Looped Language Models</a></td><td>NeurIPS 2026</td><td>Studies reinforcement pre-training for looped language models.</td><td><span class="badge red">Training-heavy direction</span></td></tr>
+      <tr><td><a href="https://aclanthology.org/2026.findings-acl.796/" target="_blank" rel="noopener">LoopCoder: Scaling Code Intelligence via Looped Language Models</a></td><td>Findings of ACL 2026</td><td>Applies looped language models to code intelligence.</td><td><span class="badge red">Large-scale work; not a first reproduction</span></td></tr>
+    </tbody>
+  </table></div>
+  <details>
+    <summary>Adjacent models: related, but not the same as a looped transformer</summary>
+    <ul>
+      <li><strong>ALBERT:</strong> shares weights across layers. It is useful background for parameter sharing. It is not the same as an open-ended recurrent-depth language model.</li>
+      <li><strong>Deep Equilibrium Models:</strong> use a fixed-point view of deep computation. They are related to implicit depth, but they do not use the same standard looped-transformer setup.</li>
+      <li><strong>Transformer-XL and Recurrent Memory Transformer:</strong> carry information across sequence segments. This is recurrence across time or segments, not repeated computation through the same depth block.</li>
+      <li><strong>Hierarchical Reasoning Model (HRM) and Tiny Recursive Model (TRM):</strong> small recursive reasoning systems. They are useful low-compute comparisons, but they are not standard looped language transformers.</li>
+      <li><strong>Mixture of Recursions:</strong> selects different amounts of recurrent computation. Treat it as a related adaptive-depth branch.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="students">
+  <h2>6. Student-led teams and compute-light research</h2>
+  <p>University name is not proof of available compute. The table uses public evidence about student status, model size, training, API use, and code. It does not claim that a university has little compute unless the paper says so.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Work and team evidence</th><th>Venue / track</th><th>Why it is useful for a small team</th><th>Fit</th></tr></thead>
+    <tbody>
+      <tr><td><strong><a href="https://github.com/byeonghoyu/LoopCD" target="_blank" rel="noopener">LoopCD</a></strong><br><span class="small">POSTECH. The first two authors are PhD / integrated M.S.-Ph.D. students.</span></td><td>EMNLP 2026 Main</td><td>No extra training. The official code supports Ouro-1.4B and Huginn-3.5B. It includes evaluation scripts and reproduction commands.</td><td><span class="badge green">Very high</span></td></tr>
+      <tr><td><strong><a href="https://openreview.net/pdf/c57376a640c2125790cb5031a5aaf8fbd2d12e67.pdf" target="_blank" rel="noopener">Simple Baselines are Competitive with Code Evolution</a></strong><br><span class="small">Oxford, Sakana AI, and IT University of Copenhagen. First author is an Oxford DPhil student.</span></td><td>ICLR 2026 Main</td><td>It compares methods under equal API, evaluation, and wall-clock budgets. It warns that complex search can lose to simple baselines. Code is public.</td><td><span class="badge green">Very high</span></td></tr>
+      <tr><td><strong><a href="https://yimingxiong.me/alma" target="_blank" rel="noopener">ALMA</a></strong><br><span class="small">UBC, Vector Institute. First author is a Data Science master's student.</span></td><td>NeurIPS 2026 Main; ICLR RSI Workshop Oral</td><td>It searches over executable memory designs. It uses GPT-5 and smaller API models. It does not require pretraining a new base model. Code is public.</td><td><span class="badge green">High</span></td></tr>
+      <tr><td><strong><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/dc2ccde7ee43e5719e08c68e848bd65a-Abstract-Conference.html" target="_blank" rel="noopener">AgentBreeder</a></strong><br><span class="small">Oxford. First author is a DPhil student; two-author team.</span></td><td>NeurIPS 2025 Main</td><td>It evolves agent code and checks safety as well as capability. It has public code. A small study can use fewer generations and a fixed API budget.</td><td><span class="badge amber">High, if budget-limited</span></td></tr>
+      <tr><td><strong><a href="https://proceedings.mlr.press/v235/back-de-luca24a.html" target="_blank" rel="noopener">Simulation of Graph Algorithms with Looped Transformers</a></strong><br><span class="small">Two-author University of Waterloo team.</span></td><td>ICML 2024 Main</td><td>Algorithmic and theoretical questions can be tested with small synthetic data. It does not require a large pretrained language model.</td><td><span class="badge green">Very high</span></td></tr>
+      <tr><td><strong><a href="https://proceedings.mlr.press/v235/gatmiry24b.html" target="_blank" rel="noopener">Multi-step Gradient Descent with Looped Transformers</a></strong><br><span class="small">Small academic / industry research team.</span></td><td>ICML 2024 Main</td><td>It studies a narrow algorithmic question. A small synthetic setup can test the core idea before any large-scale experiment.</td><td><span class="badge green">High</span></td></tr>
+      <tr><td><strong><a href="https://openreview.net/forum?id=aY5kmaNrwB" target="_blank" rel="noopener">Tiny Autoregressive Recursive Models</a></strong><br><span class="small">Cambridge research team; first author is a PhD student.</span></td><td>ICLR 2026 RSI Workshop Spotlight</td><td>It studies recursive computation in small autoregressive models. It is a workshop paper, not a main-track ICLR paper.</td><td><span class="badge green">High</span></td></tr>
+      <tr><td><strong><a href="https://aclanthology.org/2026.findings-acl.1969/" target="_blank" rel="noopener">POLARIS</a></strong><br><span class="small">Three-author TCS Research team in India; not a university student team.</span></td><td>Findings of ACL 2026</td><td>The paper reports failures when a Gödel-agent setup was run with a 7B model. It reduces context growth and uses small, tested code patches. This is a direct resource-aware design example.</td><td><span class="badge green">High</span></td></tr>
+      <tr><td><strong><a href="https://openreview.net/forum?id=4a0e609409fd828336ce32467974f5ea214b03f8" target="_blank" rel="noopener">TextBO</a></strong><br><span class="small">University of Washington; first author is a PhD student.</span></td><td>ICLR 2026 RSI Workshop Poster</td><td>Uses Bayesian optimisation in language space to reduce the number of expensive evaluations. Good for prompt and policy search.</td><td><span class="badge green">High</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>6.1 Papers that are important, but not low-compute starting points</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Paper</th><th>Why it matters</th><th>Why not start here?</th></tr></thead>
+    <tbody>
+      <tr><td>Huginn / recurrent-depth NeurIPS 2025</td><td>Strong evidence that recurrent depth can scale test-time compute.</td><td>The proof-of-concept model has 3.5B parameters and uses 800B training tokens.</td></tr>
+      <tr><td>Ouro</td><td>Provides useful open looped-LM checkpoints.</td><td>Its training recipe uses 7.7T tokens. Reuse a checkpoint instead of reproducing pretraining.</td></tr>
+      <tr><td>LoopRPT</td><td>Tests reinforcement pre-training for looped LMs.</td><td>It is a training-focused direction. Start with its released paper and checkpoints before planning a reproduction.</td></tr>
+      <tr><td>LoopCoder</td><td>Shows looped language models at code scale.</td><td>The reported scale reaches 40B–80B models and 12T tokens. This is a reference point, not a small-team baseline.</td></tr>
+      <tr><td>Metaⁿ</td><td>Studies recursive meta-operations and emergent depth.</td><td>It uses large hosted models, including GPT-5.2 and Gemma 4 31B. API cost can be substantial.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warning"><strong>Do not copy the largest experiment.</strong> Copy the research question and the evaluation design. Use a smaller model, fewer tasks, a fixed budget, and a strong verifier. A good paper can come from a careful small experiment.</div>
+</section>
+
+<section id="intersection">
+  <h2>7. Where RSI and looped transformers meet</h2>
+  <p>The most interesting shared question is not only how to make a model deeper. It is how to make the model choose and improve its own computation.</p>
+  <div class="card">
+    <h3>Priority research idea: self-improving loop policies under a fixed budget</h3>
+    <p><strong>Question:</strong> Can a system improve how a looped language model spends its inference compute, without changing the model weights?</p>
+    <ol>
+      <li>Start with a frozen looped model. Use a small released checkpoint where possible.</li>
+      <li>Define a small search space: loop count, early-exit rule, token-level stopping rule, and early-versus-late logit weight.</li>
+      <li>Use a verifier to score each policy on a training set. Keep hidden tasks for the final test.</li>
+      <li>Compare fixed settings, grid search, random search, Bayesian optimisation, and simple code evolution.</li>
+      <li>Give every method the same FLOP, latency, or API budget.</li>
+      <li>Measure accuracy, generalisation, latency, peak memory, and cost per improvement.</li>
+    </ol>
+    <p><strong>Why this is promising:</strong> LoopCD shows that loop-wise predictions can improve decoding without extra training. Simple Baselines shows that simple search can beat complex code evolution under equal budgets. ALMA and POLARIS show how persistent memory and policy changes can improve future behaviour. The next step is to test whether a small controller can improve the loop policy itself.</p>
+    <p><strong>Novelty check:</strong> This is a research direction, not a claim that no one has tried it. Compare carefully with adaptive computation, LoopCD, LoopFormer, From Growing to Looping, and agent-scaffold evolution before stating a contribution.</p>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <h3>Project B: Algorithmic extrapolation</h3>
+      <p>Train a small looped transformer on short graph or optimisation problems. Test whether more loops help it solve larger problems that were not in the training set.</p>
+      <p><strong>Core measures:</strong> exact accuracy, number of steps, effective depth, parameters, and FLOPs.</p>
+    </article>
+    <article class="card">
+      <h3>Project C: Persistent policy repair for small models</h3>
+      <p>Use a 3B–7B model as an agent. Let it turn failures into short policy patches. Test each patch. Keep it only if it passes hidden tests and improves future tasks.</p>
+      <p><strong>Core measures:</strong> improvement per API call, patch size, test pass rate, regression rate, and context length.</p>
+    </article>
+  </div>
+  <h3>7.1 Strong baselines for the intersection</h3>
+  <ul>
+    <li>Fixed loop count and fixed decoding.</li>
+    <li>Adaptive computation or early exit.</li>
+    <li>LoopCD-style early-versus-late contrastive decoding.</li>
+    <li>Random search and grid search over loop policies.</li>
+    <li>Bayesian optimisation over loop policies.</li>
+    <li>Simple code evolution with tests.</li>
+    <li>A learned controller, only after the simple baselines are strong.</li>
+  </ul>
+</section>
+
+<section id="roadmap">
+  <h2>8. A practical reading and publication roadmap</h2>
+  <h3>Stage 1 — Learn the base ideas</h3>
+  <ol>
+    <li>Read Universal Transformers.</li>
+    <li>Read Looped Transformers as Programmable Computers.</li>
+    <li>Read Looped Transformers are Better at Learning Learning Algorithms.</li>
+    <li>Read Simulation of Graph Algorithms and the multi-step gradient-descent paper.</li>
+    <li>Read Self-Refine, Reflexion, and OPRO.</li>
+  </ol>
+  <h3>Stage 2 — Understand current methods</h3>
+  <ol>
+    <li>Read Reasoning with Latent Thoughts and the NeurIPS recurrent-depth paper.</li>
+    <li>Read LoopFormer, From Growing to Looping, and LoopCD.</li>
+    <li>Read AgentBreeder, Simple Baselines, ALMA, and POLARIS.</li>
+    <li>Use the ICLR 2026 RSI workshop list to find related work that the main-conference papers do not cover.</li>
+  </ol>
+  <h3>Stage 3 — Reproduce one result</h3>
+  <ol>
+    <li>Start with LoopCD on Ouro-1.4B. The official code gives commands for GSM8K and other benchmarks.</li>
+    <li>Record the exact model, checkpoint, loop settings, seeds, GPU memory, and runtime.</li>
+    <li>Reproduce one baseline before changing the method.</li>
+    <li>Make one controlled change. Do not change the model, data, and evaluation at the same time.</li>
+  </ol>
+  <h3>Stage 4 — Turn the result into a paper</h3>
+  <ol>
+    <li>State one research question and one falsifiable hypothesis.</li>
+    <li>Show a gap in the existing papers. Do not use a broad claim such as “no one has studied RSI”.</li>
+    <li>Compare with simple baselines and strong recent methods.</li>
+    <li>Use a fixed budget and held-out tasks.</li>
+    <li>Report negative results, failure cases, and safety regressions.</li>
+    <li>Release code, configurations, evaluation scripts, and a compute ledger.</li>
+  </ol>
+  <div class="good"><strong>Recommended first reproduction:</strong> LoopCD with Ouro-1.4B. It has an official implementation, documented launch commands, and no extra training step. It gives a concrete entry into looped-model research before you take on large-scale pretraining.</div>
+</section>
+
+<section id="metrics">
+  <h2>9. Evaluation checklist</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Question</th><th>Measure</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Does the system solve more tasks?</td><td>Accuracy, exact match, pass@1, pass@k.</td><td>Measures task performance.</td></tr>
+      <tr><td>Does it generalise?</td><td>Held-out tasks, longer inputs, distribution shift.</td><td>Stops the system from memorising the visible benchmark.</td></tr>
+      <tr><td>Does it use less compute?</td><td>FLOPs, GPU-hours, peak VRAM, wall time, tokens, API cost.</td><td>Shows whether the method is practical.</td></tr>
+      <tr><td>Does it improve the improver?</td><td>Improvement per cycle, improvement per dollar, later-cycle gain.</td><td>Tests whether the improvement loop becomes better over time.</td></tr>
+      <tr><td>Does it remain safe and stable?</td><td>Regression rate, hidden tests, safety score, rollback rate.</td><td>Stops an improvement from damaging other abilities.</td></tr>
+      <tr><td>Can another team reproduce it?</td><td>Code, configs, seeds, model versions, exact commands.</td><td>Makes the result useful to the research community.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="glossary">
+  <h2>10. Short glossary</h2>
+  <details><summary>Recurrent depth</summary><p>The model repeats a computation block several times. The repeated passes add effective depth.</p></details>
+  <details><summary>Weight sharing</summary><p>The same parameter values are used in more than one layer or pass. This can reduce the number of unique parameters.</p></details>
+  <details><summary>Adaptive computation</summary><p>The model chooses how much computation to use. An easy input can stop early. A hard input can use more steps.</p></details>
+  <details><summary>Latent reasoning</summary><p>The model performs reasoning in its hidden state. It does not need to write every internal step as a text token.</p></details>
+  <details><summary>Verifier</summary><p>A separate test or system that checks whether a proposed answer or code change is correct.</p></details>
+  <details><summary>Policy</summary><p>The rules, code, tools, and steps that an agent uses to act.</p></details>
+  <details><summary>Meta-learning</summary><p>Learning how to learn. A system improves the method that it uses to solve future tasks.</p></details>
+  <details><summary>Evaluator overfitting</summary><p>The system learns to score well on the visible test, but it does not become better on new tasks.</p></details>
+  <details><summary>Compute-matched comparison</summary><p>Each method gets the same compute budget. This makes the comparison fairer.</p></details>
+</section>
+
+<section id="sources">
+  <h2>11. Source and scope notes</h2>
+  <ul>
+    <li>Main-conference papers are labelled by their published venue and track. Findings papers and workshop papers are labelled separately.</li>
+    <li>The label “A*” depends on the ranking system. The page records the venue and track instead of claiming one universal ranking.</li>
+    <li>Student status is included only when an author profile or paper record supports it. Institution name alone is not evidence of student status or compute access.</li>
+    <li>Compute-fit labels are qualitative. They reflect training, model size, API use, and reported resources. They are not measured GPU-hour comparisons unless the paper reports those numbers.</li>
+    <li>Preprints and workshop papers are useful research leads. They are not described as main-track conference papers.</li>
+    <li>Research status is current to 04 December 2026. Check the linked paper and code repository before starting a reproduction.</li>
+  </ul>
+  <p><strong>Useful indexes:</strong> <a href="https://recursive-workshop.github.io/papers.html" target="_blank" rel="noopener">ICLR 2026 RSI Workshop papers</a> · <a href="https://recurrentdepth.org/research" target="_blank" rel="noopener">Recurrent-depth research library</a> · <a href="https://github.com/byeonghoyu/LoopCD" target="_blank" rel="noopener">LoopCD code</a> · <a href="https://github.com/zksha/alma" target="_blank" rel="noopener">ALMA code</a> · <a href="https://github.com/jrosseruk/AgentBreeder" target="_blank" rel="noopener">AgentBreeder code</a>.</p>
+</section>
+
+<footer>
+  <p>Research hub for recursive self-improvement and looped transformers. The tracker is stored in this browser only. Paper links point to publisher pages, OpenReview, arXiv, author pages, or official code repositories.</p>
+  <p><a href="../index.html">Return to the explainer index</a></p>
+</footer>
+</main>
+<script>
+(function(){
+  var KEY='rsi-looped-transformers-progress-v1';
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('input[data-task]'));
+  var fill=document.getElementById('progress-fill');
+  var text=document.getElementById('progress-text');
+  var milestone=document.getElementById('milestone');
+  var reset=document.getElementById('reset-progress');
+  var exportButton=document.getElementById('export-progress');
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  boxes.forEach(function(box){
+    box.checked=state[box.getAttribute('data-task')]===true;
+    box.addEventListener('change',function(){
+      state[box.getAttribute('data-task')]=box.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      render();
+    });
+  });
+  function render(){
+    var done=boxes.filter(function(box){return box.checked;}).length;
+    var total=boxes.length;
+    var pct=total?Math.round(done/total*100):0;
+    var target=Math.ceil(total*.7);
+    if(fill){fill.style.width=pct+'%';}
+    if(text){text.textContent=done+' / '+total+' tasks complete ('+pct+'%)';}
+    if(milestone){milestone.textContent=done>=target?'70% checkpoint reached':('70% checkpoint: '+target+' tasks');}
+  }
+  if(reset){reset.addEventListener('click',function(){
+    if(!window.confirm('Reset all progress on this browser?'))return;
+    state={};
+    boxes.forEach(function(box){box.checked=false;});
+    try{localStorage.removeItem(KEY);}catch(e){}
+    render();
+  });}
+  if(exportButton){exportButton.addEventListener('click',function(){
+    var done=boxes.filter(function(box){return box.checked;}).length;
+    var summary='RSI + Looped Transformers tracker: '+done+'/'+boxes.length+' tasks complete ('+Math.round(done/boxes.length*100)+'%).';
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(summary).then(function(){exportButton.textContent='Copied';}).catch(function(){window.prompt('Copy progress summary',summary);});}
+    else{window.prompt('Copy progress summary',summary);}
+  });}
+  render();
+})();
+</script>
+</body>
+</html>
