@@ -298,6 +298,17 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:v
     </tbody>
   </table></div>
   <details>
+    <summary>Foundations and neighbouring research lines</summary>
+    <ul>
+      <li><strong>Intelligence explosion:</strong> I. J. Good's 1965 essay introduced the idea that a machine could design a more capable successor. It is a concept source, not a modern benchmark paper.</li>
+      <li><strong>Formal self-modification:</strong> <a href="https://arxiv.org/abs/cs/0309048" target="_blank" rel="noopener">Schmidhuber's Gödel Machine</a> studies a system that can rewrite its own code when it can prove that the change improves expected utility.</li>
+      <li><strong>Learned optimisers:</strong> <a href="https://arxiv.org/abs/1606.04474" target="_blank" rel="noopener">Learning to learn by gradient descent</a> studies how an optimiser can itself be learned.</li>
+      <li><strong>AutoML and architecture search:</strong> search over models, training procedures, and hyperparameters. These are precursors to RSI, but they are not always recursive.</li>
+      <li><strong>Population-based training and evolution:</strong> maintain several candidates, test them, and copy or mutate the better ones.</li>
+      <li><strong>Automated AI research:</strong> <a href="https://arxiv.org/abs/2408.06292" target="_blank" rel="noopener">The AI Scientist</a> explores automated idea generation, experiments, and paper writing. <a href="https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">AlphaEvolve</a> is an important industry system for code and algorithm discovery.</li>
+    </ul>
+  </details>
+  <details>
     <summary>Other important RSI work and adjacent areas</summary>
     <ul>
       <li><a href="https://arxiv.org/abs/2310.02304" target="_blank" rel="noopener">STOP: Self-Taught Optimizer</a> — a useful code-improving loop. The base language model stays fixed, so do not call it full model-level RSI.</li>
@@ -446,8 +457,25 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:v
   </ul>
 </section>
 
+<section id="open-problems">
+  <h2>8. Open problems worth studying</h2>
+  <ol>
+    <li><strong>Reliable verification:</strong> how can a system test its own changes without learning to fool the test?</li>
+    <li><strong>Improvement of the improver:</strong> how do we measure whether later cycles make better changes, rather than only produce higher scores?</li>
+    <li><strong>Fixed-budget comparisons:</strong> how should papers compare methods when they use different numbers of model calls, tokens, GPU-hours, or search steps?</li>
+    <li><strong>Long-term memory:</strong> how can an agent keep useful lessons and remove stale or harmful ones?</li>
+    <li><strong>Safe code updates:</strong> how can a system change its own tools and code while keeping rollback and independent tests?</li>
+    <li><strong>Loop stability:</strong> how many recurrent passes help? When do extra passes stop helping or make outputs worse?</li>
+    <li><strong>Depth allocation:</strong> can the model spend more loops on hard tokens and fewer loops on easy tokens?</li>
+    <li><strong>Generalisation:</strong> do improvements transfer to new tasks, longer inputs, and different evaluators?</li>
+    <li><strong>Model collapse and diversity:</strong> how can self-generated data avoid narrowing the system's behaviour over time?</li>
+    <li><strong>RSI plus recurrent depth:</strong> can a small agent improve the loop schedule of a frozen looped model under a strict compute budget?</li>
+  </ol>
+  <div class="note"><strong>Strong paper opportunity:</strong> answer one of these questions with a narrow, controlled experiment. A small, well-verified result is more useful than a large system with an unclear evaluator.</div>
+</section>
+
 <section id="roadmap">
-  <h2>8. A practical reading and publication roadmap</h2>
+  <h2>9. A practical reading and publication roadmap</h2>
   <h3>Stage 1 — Learn the base ideas</h3>
   <ol>
     <li>Read Universal Transformers.</li>
@@ -483,7 +511,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:v
 </section>
 
 <section id="metrics">
-  <h2>9. Evaluation checklist</h2>
+  <h2>10. Evaluation checklist</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Question</th><th>Measure</th><th>Why it matters</th></tr></thead>
     <tbody>
@@ -498,7 +526,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:v
 </section>
 
 <section id="glossary">
-  <h2>10. Short glossary</h2>
+  <h2>11. Short glossary</h2>
   <details><summary>Recurrent depth</summary><p>The model repeats a computation block several times. The repeated passes add effective depth.</p></details>
   <details><summary>Weight sharing</summary><p>The same parameter values are used in more than one layer or pass. This can reduce the number of unique parameters.</p></details>
   <details><summary>Adaptive computation</summary><p>The model chooses how much computation to use. An easy input can stop early. A hard input can use more steps.</p></details>
@@ -511,7 +539,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:v
 </section>
 
 <section id="sources">
-  <h2>11. Source and scope notes</h2>
+  <h2>12. Source and scope notes</h2>
   <ul>
     <li>Main-conference papers are labelled by their published venue and track. Findings papers and workshop papers are labelled separately.</li>
     <li>The label “A*” depends on the ranking system. The page records the venue and track instead of claiming one universal ranking.</li>
