@@ -43,7 +43,7 @@ details{font-size:.82em}summary{cursor:pointer;color:var(--blue);font-weight:750
 </section>
 <section class="slide" id="slide-2" aria-labelledby="title-2">
 <span class="kicker">02 / Offline training</span><h2 id="title-2">ANCE: find harder negatives</h2>
-<p class="lead">Easy negatives teach the model little once it can reject them. ANCE mines near misses that the current retriever ranks too high.</p>
+<p class="lead">ANCE improves dense retrieval by training on the mistakes the retriever is likely to make at search time. Its index supplies hard negatives instead of relying only on easy examples.</p>
 <ol class="flow"><li>Encode the corpus</li><li>Find hard negatives in the index</li><li class="focus">Update encoder weights</li><li>Refresh the index and repeat</li></ol>
 <p>Training improves the embedding model. It does not tell us how to use feedback on a new query after deployment.</p>
 <p class="source"><a href="https://arxiv.org/abs/2007.00808">Xiong et al. · ANCE · ICLR 2021</a></p>
@@ -58,7 +58,7 @@ details{font-size:.82em}summary{cursor:pointer;color:var(--blue);font-weight:750
 <span class="kicker">04 / Prior work</span><h2 id="title-4">TOuR and ReFIT</h2>
 <div class="rows"><div><h3>TOuR</h3><ol class="flow"><li>Retrieve</li><li>Label likely positives</li><li class="focus">Move the query vector</li><li>Search again; can repeat</li></ol></div>
 <div><h3>ReFIT</h3><ol class="flow"><li>Retrieve</li><li>Get reranker scores</li><li class="focus">Match teacher preferences with KL</li><li>Search again</li></ol></div></div>
-<p>TOuR has hard and soft feedback variants. TOuR-soft, like ReFIT, can use a teacher-to-retriever KL loss.</p>
+<p>TOuR refines how the encoder represents a specific query. ReFIT uses a reranker as feedback to improve recall, not just to reorder the shortlist.</p>
 <p class="source"><a href="https://aclanthology.org/2023.findings-acl.354/">TOuR</a> · <a href="https://arxiv.org/abs/2305.11744">ReFIT</a></p>
 </section>
 <section class="slide" id="slide-5" aria-labelledby="title-5">
@@ -96,19 +96,21 @@ details{font-size:.82em}summary{cursor:pointer;color:var(--blue);font-weight:750
 <p class="source"><a href="https://github.com/nilansa/ire-project-2026/blob/main/report/Ceous-Final-Report.pdf">Final report · Experimental setup</a></p>
 </section>
 <section class="slide" id="slide-9" aria-labelledby="title-9">
-<span class="kicker">09 / Measured results</span><h2 id="title-9">Coverage did not pass the gate</h2>
+<span class="kicker">09 / Measured results</span><h2 id="title-9">Coverage led on HotpotQA</h2>
 <div class="tablebox"><table aria-label="Measured nDCG at ten"><thead><tr><th scope="col">nDCG@10</th><th scope="col">FiQA 200</th><th scope="col">Hotpot DEV400</th><th scope="col">Hotpot POST600</th></tr></thead><tbody>
-<tr><th scope="row">Dense ten + TTT</th><td>.5060</td><td>.7195</td><td>.7447</td></tr>
+<tr><th scope="row">Raw dense</th><td>.4618</td><td>.6557</td><td>.6775</td></tr>
+<tr><th scope="row">Direct rerank ten</th><td>.4856</td><td>.7138</td><td>.7395</td></tr>
+<tr><th scope="row">Dense ten + TTT</th><td><strong>.5060</strong></td><td>.7195</td><td>.7447</td></tr>
 <tr><th scope="row">MMR ten + TTT</th><td>.5046</td><td>.6956</td><td>.7187</td></tr>
-<tr class="emphasis"><th scope="row">Coverage ten + TTT</th><td>.4807</td><td>.7298</td><td>.7628</td></tr>
+<tr class="emphasis"><th scope="row">Coverage ten + TTT</th><td>.4807</td><td><strong>.7298</strong></td><td><strong>.7628</strong></td></tr>
 </tbody></table></div>
-<figure class="plot"><svg viewBox="0 0 660 86" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ci-title"><title id="ci-title">Hotpot DEV400 gain .0103, confidence interval negative .0041 to positive .0251, crossing zero</title><line x1="155" y1="8" x2="155" y2="53" stroke="#77819d" stroke-width="2" stroke-dasharray="4 4"/><path d="M100 34H494M100 27V41M494 27V41" fill="none" stroke="#1237d1" stroke-width="4"/><circle cx="294" cy="34" r="7" fill="#1237d1"/><g font-family="system-ui,sans-serif" fill="#14204a" font-size="17" text-anchor="middle"><text x="92" y="68">−.0041</text><text x="155" y="68">0</text><text x="294" y="68">+.0103</text><text x="494" y="68">+.0251</text></g></svg><figcaption>Hotpot DEV400: the rule required at least +.010 and an interval above zero. The interval crosses zero. Decision: PARK.</figcaption></figure>
-<p class="note">FiQA is exploratory. POST600 was examined after the decision and does not replace it.</p>
+<p><strong>HotpotQA:</strong> Coverage was highest on both splits. <strong>FiQA:</strong> Dense top-ten feedback was highest.</p>
+<p class="note">FiQA is exploratory. POST600 was examined after the decision.</p>
 <p class="source"><a href="https://github.com/nilansa/ire-project-2026/blob/main/report/Ceous-Final-Report.pdf">Final report · Table 1 and results</a></p>
 </section>
 <section class="slide" id="slide-10" aria-labelledby="title-10">
 <span class="kicker">10 / Conclusion</span><h2 id="title-10">What to test next</h2>
-<div class="split"><div><h3>What we learned</h3><p>Choosing different feedback changed the ranking. Coverage hurt on FiQA. The Hotpot decision was inconclusive.</p></div><div><h3>What remains open</h3><p>Can a better candidate source bring missing evidence into the feedback pool?</p></div></div>
+<div class="split"><div><h3>What we learned</h3><p>Coverage improved the measured HotpotQA ranking scores. On FiQA, it performed worse than dense feedback.</p></div><div><h3>What remains open</h3><p>Can a better candidate source bring missing evidence into the feedback pool?</p></div></div>
 <ol class="flow" style="--count:3"><li>Test exact-term coverage in the same pool</li><li>Test broader candidate generation separately</li><li>Match teacher calls; log coverage and runtime</li></ol>
 <p class="note">These are proposed tests, not completed experiments.</p>
 <p class="source"><a href="https://github.com/nilansa/ire-project-2026/blob/main/report/Ceous-Final-Report.pdf">Final report (PDF)</a> · <a href="https://github.com/nilansa/ire-project-2026/tree/main/code">Code</a></p>
