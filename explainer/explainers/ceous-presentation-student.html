@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Ceous | IRE Project Presentation · Student View</title>
+<style>
+:root{--blue:#1237d1;--dark:#14204a;--muted:#4a5677;--paper:#fff;--light:#eef2ff;--line:#c5cefa}
+*[hidden]{display:none!important}*{box-sizing:border-box}html{color:var(--dark);background:var(--light)}body{margin:0;font:clamp(16px,1.52vw,23px)/1.42 system-ui,-apple-system,sans-serif}
+a{color:var(--blue);text-underline-offset:.16em}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #2177ff;outline-offset:3px}
+header,footer{display:flex;gap:.8rem;align-items:center;justify-content:space-between;padding:.65rem clamp(.8rem,3vw,2.8rem);background:var(--paper);font-size:.8rem}
+header{border-bottom:1px solid var(--line)}header strong{font-weight:850;letter-spacing:.04em}
+nav{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}button,select{font:inherit;border:1px solid var(--line);color:var(--dark);background:#fff;padding:.46rem .65rem;border-radius:3px}button{cursor:pointer}button:hover:not(:disabled){background:var(--light)}button:disabled{opacity:.4;cursor:default}
+main{max-width:1480px;margin:auto;padding:clamp(.5rem,2.4vw,2.2rem)}.slide{min-height:min(68vh,680px);background:var(--paper);padding:clamp(1.15rem,4vw,3.5rem);display:flex;flex-direction:column;gap:clamp(.65rem,1.6vw,1.35rem);border-top:5px solid var(--blue);margin-bottom:1rem}.deck-ready .slide{margin-bottom:0}.slide[hidden]{display:none}
+.kicker{font-size:.72rem;color:var(--blue);font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1,h2,h3,p,figure{margin:0}h1,h2{color:var(--blue);font-weight:880;letter-spacing:-.039em;line-height:1.02}h1{font-size:clamp(2.4rem,6.3vw,6.5rem)}h2{font-size:clamp(2rem,4.4vw,4.5rem)}h3{font-size:1.05em}.lead{max-width:45em}.source,figcaption,.note{font-size:.78em;color:var(--muted)}.source{margin-top:auto}
+.hero{background:var(--blue);color:white;border-color:var(--blue)}.hero .kicker,.hero h1,.hero .note,.hero a{color:white}.hero .split>div{background:#ffffff15;border-color:#ffffff80}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.split>div,.block{border:1px solid var(--line);background:var(--light);padding:.75rem .9rem}.split p{margin-top:.28rem}
+.flow{display:grid;grid-template-columns:repeat(var(--count,4),minmax(0,1fr));gap:1rem;padding:0;margin:0;list-style:none}.flow li{min-width:0;position:relative;border:1px solid var(--line);background:var(--light);padding:.7rem;font-weight:750}.flow li:not(:last-child)::after{content:"→";position:absolute;right:-.84rem;top:.7rem;color:var(--blue)}.flow .focus{background:var(--blue);color:white;border-color:var(--blue)}
+.rows{display:grid;gap:.7rem}.rows>div{border-bottom:1px solid var(--line);padding:.15rem 0 .55rem}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.math{font:600 .95em/1.45 ui-monospace,monospace;color:var(--blue);overflow-wrap:anywhere}
+figure svg{display:block;width:100%;height:auto;max-height:250px}.plot{max-width:860px}.vector{max-width:535px}.tablebox{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.82em}th,td{text-align:left;padding:.45rem .55rem;border-bottom:1px solid var(--line)}th{color:var(--blue);vertical-align:bottom}.emphasis td{background:var(--light);font-weight:750}
+details{font-size:.82em}summary{cursor:pointer;color:var(--blue);font-weight:750}video{width:min(100%,520px);max-height:245px;display:block;margin-top:.55rem;background:var(--dark)}meter{width:5rem;accent-color:var(--blue)}
+@media(max-width:660px){header,footer{align-items:flex-start;flex-wrap:wrap}header{gap:.5rem}.slide{min-height:0}.split,.three{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:.68rem}.flow li{padding:.45rem .65rem}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-.75rem;right:.65rem;line-height:1}h1,h2{overflow-wrap:break-word}th,td{padding:.3rem}.footkeys{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@media print{header,footer,video,details{display:none}main{padding:0}.slide,.slide[hidden]{display:flex;break-after:page;min-height:0;margin:0}.hero{background:white;color:var(--dark)}.hero h1,.hero a,.hero .kicker,.hero .note{color:var(--blue)}}
+.presenter{margin-top:.5rem;padding:1rem 1.2rem;border:1px solid var(--line);border-left:5px solid var(--blue);background:#f1f4ff;color:var(--dark);font-size:.83em}.presenter h3{color:var(--blue);margin:.26rem 0}.presenter p{margin:0 0 .62rem}.presenter p:last-child{margin-bottom:0}@media print{.presenter{break-inside:avoid}}</style>
+</head>
+<body>
+<header><div><strong>CEOUS / IRE PROJECT · STUDENT VIEW</strong><br><a href="ceous-methods-results.html">Methods and results</a> · <a href="ceous-tttembed-10-minute-presentation-2026-11-16.html">Slides-only view</a></div><nav id="controls" aria-label="Presentation controls" hidden>
+<button id="prev" type="button" aria-label="Previous slide">←</button><button id="next" type="button" aria-label="Next slide">→</button>
+<select id="jump" aria-label="Go to slide"></select><button type="button" id="fullscreen">Full screen</button>
+</nav></header>
+<main id="deck">
+<section class="slide hero" id="slide-1" aria-labelledby="title-1">
+<span class="kicker">01 / Problem</span>
+<h1 id="title-1">Which ten documents should we score?</h1>
+<p class="lead">A dense retriever finds candidates quickly. Our budget allows ten reranker judgments per query. Do we pick the nearest ten, or look for evidence they miss?</p>
+<p><strong>Example:</strong> Which instrument does the composer of Film X play?</p>
+<div class="split"><div><strong>Repeated clue</strong><p>Two articles name the composer.</p></div><div><strong>Missing clue</strong><p>Another says which instrument the composer plays.</p></div></div>
+<p class="note">Nilanjan Sarkar and Raman Rayaprolu · Information Retrieval and Extraction · IIIT Hyderabad</p>
+<p class="source"><a href="https://github.com/nilansa/ire-project-2026/blob/main/report/Ceous-Final-Report.pdf">Final report</a> · <a href="https://github.com/nilansa/ire-project-2026/tree/main/code">Code</a></p>
+<aside class="presenter" aria-label="Presenter notes"><h3>What to say</h3><p>Ask which instrument the composer plays. If two passages both name the composer, the one that tells me the instrument may be a better use of my next teacher judgment. We tested which ten passages to score.</p><h3>Demo or follow-up</h3><p>One judgment means one query paired with one document. The budget is ours, not an inherent limit of the reranker.</p><h3>What not to say</h3><p>Do not say a diverse passage is automatically relevant.</p></aside></section>
+<section class="slide" id="slide-2" aria-labelledby="title-2">
+<span class="kicker">02 / Offline training</span><h2 id="title-2">ANCE: find harder negatives</h2>
+<p class="lead">ANCE improves dense retrieval by training on the mistakes the retriever is likely to make at search time. Its index supplies hard negatives instead of relying only on easy examples.</p>
+<ol class="flow"><li>Encode the corpus</li><li>Find hard negatives in the index</li><li class="focus">Update encoder weights</li><li>Refresh the index and repeat</li></ol>
+<p>Training improves the embedding model. It does not tell us how to use feedback on a new query after deployment.</p>
+<p class="source"><a href="https://arxiv.org/abs/2007.00808">Xiong et al. · ANCE · ICLR 2021</a></p>
+<aside class="presenter" aria-label="Presenter notes"><h3>What to say</h3><p>ANCE is an offline training method. It uses the current retriever to find near misses in the corpus. Training on those hard negatives improves the encoder, and the index is refreshed over training.</p><h3>Demo or follow-up</h3><p>Point at the loop from index to negatives to encoder. That loop happens before our test-time comparison.</p><h3>What not to say</h3><p>Do not say ANCE failed or that it used our coverage selector.</p></aside></section>
+<section class="slide" id="slide-3" aria-labelledby="title-3">
+<span class="kicker">03 / Deployment</span><h2 id="title-3">When the encoder is fixed</h2>
+<div class="split three"><div><h3>API access</h3><p>We can request embeddings but cannot edit the model.</p></div><div><h3>Cached index</h3><p>Changing document embeddings can require a rebuild.</p></div><div><h3>New query</h3><p>The useful evidence may only appear in the first search.</p></div></div>
+<ol class="flow" style="--count:3"><li>First search</li><li class="focus">Use a few scores to adjust the query</li><li>Search again</li></ol>
+<p>No encoder fine-tuning. The stored document vectors stay in place.</p>
+<aside class="presenter" aria-label="Presenter notes"><h3>What to say</h3><p>If the encoder is behind an API, I can use its vector but cannot update its weights. I can still get a few relevance judgments, move the query vector, and search the cached index again.</p><h3>Demo or follow-up</h3><p>Frozen models can still support an optimization over the returned vector.</p><h3>What not to say</h3><p>Do not call it zero optimization or claim no setup cost.</p></aside></section>
+<section class="slide" id="slide-4" aria-labelledby="title-4">
+<span class="kicker">04 / Prior work</span><h2 id="title-4">TOuR and ReFIT</h2>
+<div class="rows"><div><h3>TOuR</h3><ol class="flow"><li>Retrieve</li><li>Label likely positives</li><li class="focus">Move the query vector</li><li>Search again; can repeat</li></ol></div>
+<div><h3>ReFIT</h3><ol class="flow"><li>Retrieve</li><li>Get reranker scores</li><li class="focus">Match teacher preferences with KL</li><li>Search again</li></ol></div></div>
+<p>TOuR refines how the encoder represents a specific query. ReFIT uses a reranker as feedback to improve recall, not just to reorder the shortlist.</p>
+<p class="source"><a href="https://aclanthology.org/2023.findings-acl.354/">TOuR</a> · <a href="https://arxiv.org/abs/2305.11744">ReFIT</a></p>
+<aside class="presenter" aria-label="Presenter notes"><h3>What to say</h3><p>TOuR uses the first search to guide a change to this particular query. ReFIT distills the reranker&#x27;s preferences into the query vector so we can search again, instead of only reordering the shortlist.</p><h3>Demo or follow-up</h3><p>Trace each pipeline. TOuR-soft and ReFIT use teacher-to-retriever KL; TOuR also has a hard-feedback variant.</p><h3>What not to say</h3><p>Do not say the papers train the teacher during the query.</p></aside></section>
+<section class="slide" id="slide-5" aria-labelledby="title-5">
+<span class="kicker">05 / Prior work</span><h2 id="title-5">TTT-Embed: fit a query offset</h2>
+<div class="split"><div>
+<p class="math">q′ = unit(q + αv)</p>
+<p>q is the original query vector. v is the fitted offset. α sets how much of it to apply.</p>
+<p class="math">Fit v with KL(teacher ‖ student) + λ‖v‖²</p>
+<p>The two distributions describe preferences over the same scored documents. λ is the penalty weight; it limits movement.</p>
+</div><figure class="vector">
+<svg viewBox="0 0 430 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="vector-title"><title id="vector-title">A query vector plus a fitted offset changes the query direction</title><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#1237d1"/></marker></defs><g stroke="#1237d1" stroke-width="3" fill="none" marker-end="url(#arr)"><path d="M35 158L250 142"/><path d="M255 136L298 44" stroke-dasharray="7 5"/><path d="M35 158L296 43"/></g><g fill="#14204a" font-family="system-ui,sans-serif" font-size="20" font-weight="700"><text x="262" y="162">q</text><text x="296" y="100">αv</text><text x="313" y="48">q + αv</text></g></svg>
+<figcaption>Normalize the new direction before search. Illustration, not a measured embedding plot.</figcaption></figure></div>
+<div class="split three"><div><strong>Query</strong><p>One offset per scored query.</p></div><div><strong>Task</strong><p>Share one offset within a task.</p></div><div><strong>Global</strong><p>Share one offset across tasks for an encoder.</p></div></div>
+<details><summary>Play the Manim vector demo</summary><video controls preload="none" playsinline aria-label="Manim diagram of a query residual changing the search direction"><source src="../ire-presentation-v5/query-residual-manim-v4.mp4" type="video/mp4"></video></details>
+<p class="source"><a href="https://arxiv.org/html/2608.12569v1">TTT-Embed paper and budget protocol</a></p>
+<aside class="presenter" aria-label="Presenter notes"><h3>What to say</h3><p>We add a fitted offset to the original query vector and normalize the result. The teacher and student each assign relative preferences over the same scored documents. We keep the teacher fixed and move the student closer to it.</p><h3>Demo or follow-up</h3><p>q is the query, v is the offset, and alpha sets its dose. Show the Manim demo if asked. Our main run uses one offset for each query; task and global are sharing options.</p><h3>What not to say</h3><p>Do not say we steer every query to a single global vector.</p></aside></section>
+<section class="slide" id="slide-6" aria-labelledby="title-6">
+<span class="kicker">06 / Feedback selection</span><h2 id="title-6">Choose evidence as a set</h2>
+<div class="split"><div><strong>Top rank</strong><p>A and B both name the composer. Both score well on their own.</p></div><div><strong>Extra coverage</strong><p>After A, C adds the missing instrument. Take A and C.</p></div></div>
+<ol class="flow" style="--count:3"><li>Exact-term coverage: add a query term not yet covered</li><li>MMR: trade relevance against redundancy</li><li>DISCo: build a set that covers contextual query tokens</li></ol>
+<p>DISCo searches a token index. We used its coverage idea to choose feedback, not its index. Plain BM25 ranking is not greedy term coverage.</p>
+<p class="source"><a href="https://doi.org/10.1145/290941.291025">MMR</a> · <a href="https://eprints.gla.ac.uk/44352/">xQuAD</a> · <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/6ded182245f8e4db3963d2027174133d-Abstract-Conference.html">DISCo · ICLR 2026</a></p>
+<aside class="presenter" aria-label="Presenter notes"><h3>What to say</h3><p>After a passage tells me who composed the score, a second copy adds little. Exact-term coverage looks for a new word, MMR discounts repeated documents, and contextual coverage can give credit to paraphrases.</p><h3>Demo or follow-up</h3><p>Use the composer and instrument example. DISCo searches a contextual token index; our selector borrowed the coverage idea.</p><h3>What not to say</h3><p>Do not call plain BM25 a set-coverage method or claim we ran the native DISCo index.</p></aside></section>
+<section class="slide" id="slide-7" aria-labelledby="title-7">
+<span class="kicker">07 / Our method</span><h2 id="title-7">Change the ten, not the update</h2>
+<ol class="flow" style="--count:5"><li>Make a shared shortlist</li><li class="focus">Choose ten by rank or coverage</li><li>Get ten teacher scores</li><li>Fit one offset for the query</li><li>Search the full corpus again</li></ol>
+<div class="split"><div><strong>What stays fixed</strong><p>Qwen encoder, document index, reranker, fitting rule, ten teacher judgments.</p></div><div><strong>What changes</strong><p>Which ten documents get scored. Coverage uses separate BERT token features.</p></div></div>
+<p class="note">The second search is not limited to the shortlist. Equal teacher judgments does not mean equal runtime.</p>
+<p class="source"><a href="https://github.com/nilansa/ire-project-2026/blob/main/report/Ceous-Final-Report.pdf">Final report · Method and figure 1</a></p>
+<aside class="presenter" aria-label="Presenter notes"><h3>What to say</h3><p>We kept the first shortlist, teacher, number of scores, and update rule fixed. In one arm we scored the nearest ten. In the other we chose ten using token coverage. The updated query searched the entire dense index.</p><h3>Demo or follow-up</h3><p>If asked: the shortlist was the same dense top 50. Qwen3-Embedding-0.6B retrieves, Qwen3-Reranker-4B scores, and frozen BERT supplies selector features.</p><h3>What not to say</h3><p>Do not say the arms had the same latency, or that coverage expanded the initial shortlist.</p></aside></section>
+<section class="slide" id="slide-8" aria-labelledby="title-8">
+<span class="kicker">08 / Evaluation</span><h2 id="title-8">Two different retrieval tasks</h2>
+<div class="split"><div><h3>FiQA</h3><p>Finance questions and financial discussion passages.</p><p><strong>200</strong> exploratory queries · <strong>57,638</strong> documents.</p></div><div><h3>HotpotQA-HardNegatives</h3><p>Questions that often join facts across Wikipedia passages, with distractors.</p><p><strong>400</strong> decision queries + <strong>600</strong> later queries · <strong>225,621</strong> documents.</p></div></div>
+<p><strong>Metric:</strong> nDCG@10 gives more credit to relevant passages near the top. It does not measure answer accuracy.</p>
+<p class="source"><a href="https://github.com/nilansa/ire-project-2026/blob/main/report/Ceous-Final-Report.pdf">Final report · Experimental setup</a></p>
+<aside class="presenter" aria-label="Presenter notes"><h3>What to say</h3><p>FiQA asks finance questions. We used 200 exploratory queries over 57,638 passages. HotpotQA-HardNegatives uses Wikipedia passages and distractors; many questions need facts from more than one passage.</p><h3>Demo or follow-up</h3><p>DEV400 means 400 queries used for the decision rule. POST600 means 600 queries examined later. Both use the HotpotQA hard-negative corpus. nDCG@10 measures ranking, not answer accuracy.</p><h3>What not to say</h3><p>Do not call POST600 a second preregistered test.</p></aside></section>
+<section class="slide" id="slide-9" aria-labelledby="title-9">
+<span class="kicker">09 / Measured results</span><h2 id="title-9">Coverage led on HotpotQA</h2>
+<div class="tablebox"><table aria-label="Measured nDCG at ten"><thead><tr><th scope="col">nDCG@10</th><th scope="col">FiQA 200</th><th scope="col">Hotpot DEV400</th><th scope="col">Hotpot POST600</th></tr></thead><tbody>
+<tr><th scope="row">Raw dense</th><td>.4618</td><td>.6557</td><td>.6775</td></tr>
+<tr><th scope="row">Direct rerank ten</th><td>.4856</td><td>.7138</td><td>.7395</td></tr>
+<tr><th scope="row">Dense ten + TTT</th><td><strong>.5060</strong></td><td>.7195</td><td>.7447</td></tr>
+<tr><th scope="row">MMR ten + TTT</th><td>.5046</td><td>.6956</td><td>.7187</td></tr>
+<tr class="emphasis"><th scope="row">Coverage ten + TTT</th><td>.4807</td><td><strong>.7298</strong></td><td><strong>.7628</strong></td></tr>
+</tbody></table></div>
+<p><strong>HotpotQA:</strong> Coverage was highest on both splits. <strong>FiQA:</strong> Dense top-ten feedback was highest.</p>
+<p class="note">FiQA is exploratory. POST600 was examined after the decision.</p>
+<p class="source"><a href="https://github.com/nilansa/ire-project-2026/blob/main/report/Ceous-Final-Report.pdf">Final report · Table 1 and results</a></p>
+<aside class="presenter" aria-label="Presenter notes"><h3>What to say</h3><p>Coverage scored highest on both reported HotpotQA splits: .7298 versus .7195 on DEV400, and .7628 versus .7447 on POST600. Dense top-ten feedback scored highest on FiQA: .5060 versus .4807.</p><h3>Demo or follow-up</h3><p>Say these are observed ranking results. If asked: the DEV400 decision rule was not met, and POST600 was a follow-up, not a replacement for that decision.</p><h3>What not to say</h3><p>Do not say coverage wins across tasks, proves why Hotpot improved, or proves broader discovery.</p></aside></section>
+<section class="slide" id="slide-10" aria-labelledby="title-10">
+<span class="kicker">10 / Conclusion</span><h2 id="title-10">What to test next</h2>
+<div class="split"><div><h3>What we learned</h3><p>Coverage improved the measured HotpotQA ranking scores. On FiQA, it performed worse than dense feedback.</p></div><div><h3>What remains open</h3><p>Can a better candidate source bring missing evidence into the feedback pool?</p></div></div>
+<ol class="flow" style="--count:3"><li>Test exact-term coverage in the same pool</li><li>Test broader candidate generation separately</li><li>Match teacher calls; log coverage and runtime</li></ol>
+<p class="note">These are proposed tests, not completed experiments.</p>
+<p class="source"><a href="https://github.com/nilansa/ire-project-2026/blob/main/report/Ceous-Final-Report.pdf">Final report (PDF)</a> · <a href="https://github.com/nilansa/ire-project-2026/tree/main/code">Code</a></p>
+<aside class="presenter" aria-label="Presenter notes"><h3>What to say</h3><p>The next experiment should ask whether a second candidate source finds relevant passages that dense search misses. First use existing rankings and relevance labels to count unique relevant hits. Then score ten distinct passages per query, hold the same update fixed, and compare the final dense ranking.</p><h3>Demo or follow-up</h3><p>Start with dense ten versus a deduplicated 5 dense + 5 BM25 slate. Greedy lexical coverage and native DISCo are separate upgrades. Compare feedback-set quality separately from final nDCG.</p><h3>What not to say</h3><p>Do not present the proposed comparison as a completed experiment.</p></aside></section>
+</main>
+<footer><span id="status" aria-live="polite"></span><span class="footkeys">← → to move · Home / End to jump</span></footer>
+<script>
+(()=>{const slides=[...document.querySelectorAll(".slide")], nav=document.getElementById("controls"), prev=document.getElementById("prev"), next=document.getElementById("next"), jump=document.getElementById("jump"), full=document.getElementById("fullscreen"), status=document.getElementById("status");let index=0;
+slides.forEach((s,i)=>jump.add(new Option((i+1)+" / "+slides.length,String(i))));
+function show(k,write=true){index=Math.max(0,Math.min(slides.length-1,k));slides.forEach((s,i)=>{if(i!==index)s.querySelectorAll("video").forEach(v=>v.pause());s.hidden=i!==index;});prev.disabled=index===0;next.disabled=index===slides.length-1;jump.value=String(index);status.textContent="Slide "+(index+1)+" of "+slides.length+" · "+slides[index].querySelector("h1,h2").textContent;if(write)history.pushState(null,"","#"+slides[index].id);window.scrollTo(0,0);}
+function fromHash(){const i=slides.findIndex(s=>"#"+s.id===location.hash);show(i<0?0:i,false);}
+prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);jump.onchange=()=>show(Number(jump.value));window.addEventListener("hashchange",fromHash);document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest("select,input,textarea,video,summary"))return;const k={ArrowLeft:index-1,PageUp:index-1,ArrowRight:index+1,PageDown:index+1,Home:0,End:slides.length-1}[e.key];if(k!==undefined){e.preventDefault();show(k);}});
+if(!document.documentElement.requestFullscreen)full.hidden=true;else full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent="Full screen is unavailable in this browser.";}};
+document.addEventListener("fullscreenchange",()=>full.textContent=document.fullscreenElement?"Exit full screen":"Full screen");
+document.body.classList.add("deck-ready");nav.hidden=false;fromHash();})();
+</script>
+</body>
+</html>
