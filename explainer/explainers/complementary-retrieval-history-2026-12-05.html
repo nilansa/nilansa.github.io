@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An ASD-STE100-style research guide to complementary retrieval: from relevance feedback and search diversification to joint evidence retrieval, collective coverage, DISCo, SetR, BEAR and current set-level methods.">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Complementary Retrieval — From Top-K Ranking to Evidence Sets</title>
+<style>
+:root {
+  --paper: #f8f7f4;
+  --white: #fff;
+  --ink: #17191f;
+  --muted: #5d6470;
+  --line: #deddd7;
+  --blue: #1e3af5;
+  --blue-dark: #172b9c;
+  --blue-soft: #edf0ff;
+  --green: #176b45;
+  --amber: #8a5b00;
+  --red: #9b3030;
+  --max: 1160px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.68 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--blue); }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--white); padding: 8px 12px; z-index: 20; }
+.skip:focus { left: 8px; }
+.shell { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+.site-head { border-bottom: 1px solid var(--ink); }
+.topbar {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.brand { color: var(--ink); font-weight: 800; text-decoration: none; letter-spacing: .11em; }
+.hero { padding: clamp(48px, 8vw, 100px) 0 48px; max-width: 940px; }
+.eyebrow, .kicker {
+  margin: 0 0 14px;
+  color: var(--blue);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; line-height: 1.13; text-wrap: balance; }
+h1 { margin: 0; max-width: 900px; font-size: clamp(2.8rem, 7.2vw, 6.2rem); letter-spacing: -.055em; font-weight: 500; }
+.dek { max-width: 740px; margin: 24px 0 0; font: 1.2rem/1.5 Georgia, "Times New Roman", serif; color: #3c414b; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 25px; color: var(--muted); font-size: .82rem; }
+.pill { display: inline-block; padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; background: rgba(255,255,255,.55); }
+.layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: clamp(28px, 5vw, 76px); padding-top: 42px; padding-bottom: 90px; }
+.side { align-self: start; position: sticky; top: 20px; }
+.side-title { margin: 0 0 10px; color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.side nav { display: grid; gap: 5px; }
+.side nav a { display: block; padding: 6px 9px; border-left: 2px solid transparent; color: #4e5560; font-size: .85rem; text-decoration: none; }
+.side nav a:hover { color: var(--blue); border-left-color: var(--blue); background: var(--blue-soft); }
+main { min-width: 0; }
+section { padding: 0 0 52px; margin: 0 0 48px; border-bottom: 1px solid var(--line); }
+section:last-child { border-bottom: 0; }
+.section-no { margin: 0 0 8px; color: var(--blue); font: 800 .75rem/1.2 system-ui, sans-serif; letter-spacing: .12em; }
+h2 { margin: 0 0 18px; font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.035em; font-weight: 500; }
+h3 { margin: 0 0 10px; font-size: 1.38rem; font-weight: 600; }
+h4 { margin: 0 0 7px; font-size: 1.05rem; }
+p { margin: 0 0 15px; }
+.lead { max-width: 820px; font: 1.22rem/1.55 Georgia, "Times New Roman", serif; color: #333943; }
+.small { color: var(--muted); font-size: .88rem; }
+.note {
+  margin: 20px 0;
+  padding: 15px 18px;
+  border-left: 3px solid var(--blue);
+  background: var(--blue-soft);
+}
+.note strong { color: var(--blue-dark); }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin: 22px 0; }
+.card { padding: 18px; border: 1px solid var(--line); background: var(--white); }
+.card p:last-child { margin-bottom: 0; }
+.card h3 { font-size: 1.25rem; }
+.label { display: inline-block; margin-bottom: 8px; color: var(--blue); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.flow {
+  display: flex; align-items: stretch; gap: 8px; margin: 24px 0; flex-wrap: wrap;
+}
+.flow .node {
+  flex: 1 1 145px; min-width: 125px; padding: 13px 12px;
+  border: 1px solid var(--line); background: var(--white); text-align: center;
+  font-size: .88rem; font-weight: 700;
+}
+.flow .node small { display: block; margin-top: 4px; color: var(--muted); font-size: .76rem; font-weight: 400; }
+.flow .arrow { align-self: center; color: var(--blue); font-size: 1.35rem; font-weight: 800; }
+.demo {
+  margin: 25px 0 10px; padding: 22px; border: 1px solid var(--line); background: var(--white);
+}
+.demo-head { display: flex; justify-content: space-between; gap: 15px; align-items: start; flex-wrap: wrap; }
+.demo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.demo-actions button {
+  border: 1px solid var(--ink); border-radius: 3px; padding: 9px 13px;
+  background: var(--white); color: var(--ink); font: 700 .85rem system-ui, sans-serif; cursor: pointer;
+}
+.demo-actions button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: white; }
+.doc-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin: 17px 0; }
+.doc {
+  padding: 13px; border: 1px solid var(--line); background: #fbfbfa; border-radius: 3px;
+}
+.doc.selected { border: 2px solid var(--blue); background: var(--blue-soft); padding: 12px; }
+.doc strong { display: inline-block; margin-right: 7px; }
+.doc .score { float: right; color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.doc p { margin: 7px 0; font-size: .88rem; line-height: 1.45; }
+.facet { display: inline-block; margin: 2px 4px 0 0; padding: 2px 7px; border-radius: 99px; background: #ecece8; color: #50545a; font-size: .72rem; }
+.demo-result { padding: 13px 15px; background: #f4f4f1; border-left: 3px solid var(--blue); }
+.demo-result p:last-child { margin-bottom: 0; }
+.timeline { position: relative; margin: 28px 0 0 8px; padding-left: 26px; border-left: 1px solid #bfc4d0; }
+.event { position: relative; padding: 0 0 27px; }
+.event:last-child { padding-bottom: 0; }
+.event::before {
+  content: ""; position: absolute; left: -32px; top: 5px; width: 11px; height: 11px;
+  border: 2px solid var(--blue); border-radius: 50%; background: var(--paper);
+}
+.year { margin-bottom: 5px; color: var(--blue); font: 800 .75rem/1.2 system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; }
+.event h3 { margin-bottom: 6px; }
+.event p { margin-bottom: 7px; }
+.tag { display: inline-block; margin: 2px 5px 0 0; padding: 3px 7px; border: 1px solid var(--line); border-radius: 3px; color: #555d69; font: 700 .69rem/1.3 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; background: var(--white); font-size: .88rem; }
+th, td { padding: 12px 13px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: #f0f1f4; font-size: .76rem; letter-spacing: .05em; text-transform: uppercase; }
+td strong { color: var(--ink); }
+.formula {
+  margin: 18px 0; padding: 18px; overflow-x: auto;
+  border: 1px solid var(--line); background: var(--white);
+  font: 1.15rem/1.7 Georgia, "Times New Roman", serif; text-align: center;
+}
+.formula .sub { display: block; margin-top: 8px; color: var(--muted); font: .82rem/1.5 system-ui, sans-serif; text-align: left; }
+.defs { display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 8px 14px; margin: 17px 0; }
+.defs dt { color: var(--blue-dark); font-weight: 800; }
+.defs dd { margin: 0; }
+.metric-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 18px 0; }
+.metric { padding: 14px; border: 1px solid var(--line); background: var(--white); }
+.metric strong { display: block; margin-bottom: 4px; }
+.status { font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.status.done { color: var(--green); }
+.status.open { color: var(--amber); }
+.status.caution { color: var(--red); }
+.reading { padding-left: 21px; }
+.reading li { margin: 0 0 10px; }
+.refs { columns: 2; column-gap: 32px; padding-left: 23px; }
+.refs li { break-inside: avoid; margin: 0 0 13px; padding-left: 3px; font-size: .84rem; line-height: 1.5; }
+.refs .venue { color: var(--muted); }
+footer { padding: 25px 0 45px; border-top: 1px solid var(--ink); color: var(--muted); font-size: .83rem; }
+footer p { margin-bottom: 7px; }
+@media (max-width: 820px) {
+  .layout { display: block; padding-top: 22px; }
+  .side { position: static; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+  .side nav { display: flex; overflow-x: auto; gap: 4px; padding-bottom: 5px; }
+  .side nav a { flex: 0 0 auto; border-left: 0; border-bottom: 2px solid transparent; }
+  .side nav a:hover { border-bottom-color: var(--blue); }
+  .side-title { display: none; }
+}
+@media (max-width: 580px) {
+  .shell { width: min(var(--max), calc(100% - 30px)); }
+  .topbar { font-size: .68rem; }
+  .two-col, .doc-list, .metric-list { grid-template-columns: 1fr; }
+  .flow { display: grid; grid-template-columns: 1fr; }
+  .flow .arrow { transform: rotate(90deg); justify-self: center; }
+  .refs { columns: 1; }
+  .defs { grid-template-columns: 75px minmax(0,1fr); }
+  .demo { padding: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  body { background: white; font-size: 11pt; }
+  .side, .demo-actions, .skip { display: none !important; }
+  .layout { display: block; padding-top: 0; }
+  .shell { width: 100%; }
+  a { color: #111; }
+  section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="shell topbar">
+    <a class="brand" href="../index.html">CEOUS / IRE NOTES</a>
+    <span>Research history · 05 Dec 2026</span>
+  </div>
+  <div class="shell hero">
+    <p class="eyebrow">ASD-STE100-STYLE STUDY GUIDE</p>
+    <h1>Complementary retrieval</h1>
+    <p class="dek">From ranking documents one by one to selecting evidence that works together.</p>
+    <div class="hero-meta">
+      <span class="pill">Information retrieval</span>
+      <span class="pill">Multi-hop question answering</span>
+      <span class="pill">Literature map through Dec 2026</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell layout">
+  <aside class="side" aria-label="Page navigation">
+    <p class="side-title">On this page</p>
+    <nav>
+      <a href="#start">Start here</a>
+      <a href="#example">Small example</a>
+      <a href="#history">History</a>
+      <a href="#methods">Method map</a>
+      <a href="#math">Set objective</a>
+      <a href="#ceous">Ceous</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#reading">Reading path</a>
+      <a href="#references">References</a>
+    </nav>
+  </aside>
+
+  <main id="main">
+    <section id="start">
+      <p class="section-no">01 · The main idea</p>
+      <h2>A high rank does not guarantee a complete evidence set.</h2>
+      <p class="lead">A standard retriever gives each document a score. It then returns the top K documents. This works well when one document can answer the query.</p>
+      <p>Some questions need more than one document. One document may give a person's name. A second may give a date. A third may connect the person to an event. The documents must work together.</p>
+      <p>If the system ranks each document alone, it can return several documents that repeat the same fact. The list can have high relevance scores and still miss a fact that the answer needs.</p>
+      <div class="note">
+        <strong>Working definition.</strong> Complementary retrieval selects a set of documents. Each selected document should add useful information that the current set does not already contain. The full set should cover the information needed to answer the query.
+      </div>
+      <p><strong>Important:</strong> complementary retrieval is a problem framing, not one standard algorithm. Different methods use different signals. Some reduce repeated content. Some cover query aspects. Some score a whole set. Some search again for missing evidence.</p>
+      <div class="two-col">
+        <div class="card">
+          <span class="label">Document-level view</span>
+          <h3>Which document scores highest?</h3>
+          <p>Each document competes for a place in the result list. The score does not depend on which other documents are already selected.</p>
+        </div>
+        <div class="card">
+          <span class="label">Set-level view</span>
+          <h3>What does this set still need?</h3>
+          <p>The value of a new document depends on the evidence that the selected documents already contain.</p>
+        </div>
+      </div>
+      <div class="flow" aria-label="A retrieval pipeline">
+        <div class="node">Query<small>What must be answered?</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node">Candidate search<small>Find possible documents</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node">Set selection<small>Keep useful new evidence</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node">Reader or answer model<small>Combine the evidence</small></div>
+      </div>
+      <p class="small">Top-K can still generate the candidate pool. Complementary selection can then choose a better set from that pool. A full complementary retriever can also search for new documents outside the original Top-K pool. These are different system designs.</p>
+    </section>
+
+    <section id="example">
+      <p class="section-no">02 · Try a small example</p>
+      <h2>Two high scores can repeat one fact.</h2>
+      <p>Consider this made-up query: <strong>Who founded Northstar Analytics, and where did the company open its first office?</strong> The answer needs two facts: the founder and the first office location.</p>
+      <div class="demo">
+        <div class="demo-head">
+          <div>
+            <p class="kicker">Toy retrieval example</p>
+            <h3>Choose two documents</h3>
+            <p class="small">Select a method to see which two documents it returns.</p>
+          </div>
+          <div class="demo-actions" role="group" aria-label="Selection method">
+            <button id="topk-button" type="button" aria-pressed="true">Top-K</button>
+            <button id="complement-button" type="button" aria-pressed="false">Complementary</button>
+          </div>
+        </div>
+        <div class="doc-list">
+          <article class="doc" data-doc="A">
+            <strong>A · Founder</strong><span class="score">score 0.96</span>
+            <p>Mira Sen founded Northstar Analytics in 2014.</p>
+            <span class="facet">Founder</span>
+          </article>
+          <article class="doc" data-doc="B">
+            <strong>B · Founder again</strong><span class="score">score 0.93</span>
+            <p>Northstar Analytics was started by Mira Sen in 2014.</p>
+            <span class="facet">Founder</span>
+          </article>
+          <article class="doc" data-doc="C">
+            <strong>C · First office</strong><span class="score">score 0.78</span>
+            <p>The company opened its first office in Pune.</p>
+            <span class="facet">First office</span>
+          </article>
+          <article class="doc" data-doc="D">
+            <strong>D · Founder detail</strong><span class="score">score 0.70</span>
+            <p>Mira Sen led the company during its first year.</p>
+            <span class="facet">Founder</span>
+          </article>
+        </div>
+        <div class="demo-result" id="demo-result" aria-live="polite">
+          <p><strong>Top-K selects A and B.</strong> Both documents have high individual scores. Both cover the founder fact. The first office fact is still missing.</p>
+          <p class="small"><strong>Coverage:</strong> 1 of 2 required facts.</p>
+        </div>
+      </div>
+      <p class="small">This example is only a teaching example. It does not show measured results from Ceous or any published benchmark.</p>
+    </section>
+
+    <section id="history">
+      <p class="section-no">03 · How the field developed</p>
+      <h2>There are several connected lines of work.</h2>
+      <p>Researchers did not build one method called complementary retrieval and then replace it with another method. They worked on related problems. These problems later came together in multi-hop question answering and retrieval-augmented generation.</p>
+      <div class="timeline">
+        <article class="event">
+          <div class="year">1971 · Relevance feedback</div>
+          <h3>Rocchio moves the query towards useful documents.</h3>
+          <p>Rocchio updates a query vector with feedback from relevant and non-relevant documents. This is an early form of query adaptation. It changes the query. It does not select a set for collective evidence coverage.</p>
+          <span class="tag">Feedback line</span>
+          <a href="https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf" target="_blank" rel="noopener noreferrer">Stanford Information Retrieval book, Chapter 9</a>
+        </article>
+        <article class="event">
+          <div class="year">1998 · Diversity-aware reranking</div>
+          <h3>MMR balances relevance and novelty.</h3>
+          <p>Maximal Marginal Relevance selects a document by balancing its query relevance against its similarity to documents already selected. It reduces repeated content. It is an important ancestor of set-aware selection.</p>
+          <p>But novelty is not the same as useful evidence. A document can be different and still be irrelevant.</p>
+          <span class="tag">Diversity</span>
+          <a href="https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf" target="_blank" rel="noopener noreferrer">Carbonell and Goldstein, SIGIR 1998</a>
+        </article>
+        <article class="event">
+          <div class="year">2009 · Explicit aspects and rank fusion</div>
+          <h3>IA-Select models more than one query intent.</h3>
+          <p>IA-Select treats a query as a set of possible intents. It selects documents that can satisfy different intents. Its objective has a submodular form, so a greedy selection rule can give a useful approximation.</p>
+          <p>In the same year, Reciprocal Rank Fusion (RRF) showed how to combine ranked lists from different retrieval systems. RRF can add candidates from another search method. It does not, by itself, test whether the final documents cover different evidence needs.</p>
+          <span class="tag">Aspect coverage</span><span class="tag">Rank fusion</span>
+          <a href="https://www.microsoft.com/en-us/research/publication/diversifying-search-results/" target="_blank" rel="noopener noreferrer">Agrawal et al., WSDM 2009</a>
+          ·
+          <a href="https://doi.org/10.1145/1571941.1572114" target="_blank" rel="noopener noreferrer">Cormack et al., SIGIR 2009</a>
+        </article>
+        <article class="event">
+          <div class="year">2010 · Query-aspect diversification</div>
+          <h3>xQuAD estimates which query aspects remain uncovered.</h3>
+          <p>xQuAD uses sub-queries or aspects to represent an ambiguous information need. It gives more value to a document when it covers an aspect that the selected list does not cover well.</p>
+          <p>This is closer to evidence coverage than a simple penalty for document similarity. The method still depends on useful query aspects.</p>
+          <span class="tag">Aspect coverage</span>
+          <a href="https://doi.org/10.1145/1772690.1772780" target="_blank" rel="noopener noreferrer">Santos, Macdonald and Ounis, WWW 2010</a>
+        </article>
+        <article class="event">
+          <div class="year">2012 · Proportional coverage</div>
+          <h3>PM-2 balances attention across query aspects.</h3>
+          <p>PM-2 uses an election-style allocation idea. It tries to give result slots to aspects in proportion to their importance. This addresses a weakness of methods that can over-serve one aspect.</p>
+          <span class="tag">Aspect balance</span>
+          <a href="https://doi.org/10.1145/2348283.2348296" target="_blank" rel="noopener noreferrer">Dang and Croft, SIGIR 2012</a>
+        </article>
+        <article class="event">
+          <div class="year">2020–2021 · Multi-vector and multi-hop retrieval</div>
+          <h3>Retrieval starts to model parts of a query and links between documents.</h3>
+          <p>ColBERT uses token-level late interaction. Different query tokens can match different parts of one passage. This improves document scoring, but the system still ranks passages. It is not a set-level selector by itself.</p>
+          <p>Multi-hop Dense Retrieval and Baleen use evidence from earlier steps to find later passages. Yadav et al. retrieve and rerank candidate evidence sets jointly. These works make the need for linked evidence more direct.</p>
+          <span class="tag">Multi-vector</span><span class="tag">Multi-hop</span><span class="tag">Joint evidence</span>
+          <a href="https://arxiv.org/abs/2004.12832" target="_blank" rel="noopener noreferrer">ColBERT, SIGIR 2020</a>
+          ·
+          <a href="https://openreview.net/forum?id=EMHoBG0avc1" target="_blank" rel="noopener noreferrer">Multi-Hop Dense Retrieval, ICLR 2021</a>
+          ·
+          <a href="https://proceedings.neurips.cc/paper/2021/hash/e8b1cbd05f6e6a358a81dee52493dd06-Abstract.html" target="_blank" rel="noopener noreferrer">Baleen, NeurIPS 2021</a>
+          ·
+          <a href="https://aclanthology.org/2021.naacl-main.363/" target="_blank" rel="noopener noreferrer">Yadav et al., NAACL 2021</a>
+        </article>
+        <article class="event">
+          <div class="year">2023 · Test-time feedback</div>
+          <h3>TOuR and ReFIT use reranker feedback to update retrieval.</h3>
+          <p>TOuR and ReFIT use a stronger reranker to guide a query update at inference time. They belong to the feedback line, not to set-complementarity methods. They matter here because the documents sent to the reranker determine which feedback the query update receives.</p>
+          <span class="tag">Parallel feedback line</span>
+          <a href="https://aclanthology.org/2023.findings-acl.354/" target="_blank" rel="noopener noreferrer">TOuR, Findings of ACL 2023</a>
+          ·
+          <a href="https://arxiv.org/abs/2305.11744" target="_blank" rel="noopener noreferrer">ReFIT, arXiv 2023</a>
+        </article>
+        <article class="event">
+          <div class="year">2025 · Set-wise passage selection</div>
+          <h3>SetR changes the target from a ranked list to a useful set.</h3>
+          <p>SetR uses a language model to identify the information requirements of a query. It then selects passages that can satisfy those requirements together. The paper states the shift clearly: retrieval should not only rank individual passages.</p>
+          <span class="tag">Set selection</span>
+          <a href="https://aclanthology.org/2025.acl-long.861/" target="_blank" rel="noopener noreferrer">Lee et al., ACL 2025</a>
+        </article>
+        <article class="event">
+          <div class="year">2026 · Collective query coverage</div>
+          <h3>DISCo builds an index for documents that cover a query together.</h3>
+          <p>DISCo defines a coverage objective over contextual query-token vectors. A set of documents receives value when the documents cover different parts of the query. The objective is submodular. DISCo uses this structure to build a dense subset index and retrieve a near-optimal set with low query latency.</p>
+          <p>This is not just a reranker that removes similar documents. It is a first-stage retrieval method designed for collective coverage.</p>
+          <span class="tag">Collective coverage</span><span class="tag">Dense subset index</span>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/6ded182245f8e4db3963d2027174133d-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Nair et al., ICLR 2026</a>
+        </article>
+        <article class="event">
+          <div class="year">2026 · Budget, verification and exploration</div>
+          <h3>Recent work studies how to spend the evidence budget.</h3>
+          <p>BEAR allocates a limited evidence budget across a hierarchy. It uses complementary exploration and recovery paths. HALT asks a related but different question: when should a search agent stop? It stops when the evidence supports the required claims. HALT is a stopping policy, not a document selector.</p>
+          <p>At CIKM 2026, Beyond One-Shot Expansion explores unresolved information needs and selects complementary passages. Recent preprints study semantic gain between passages and learned compatibility between a query and a whole set.</p>
+          <span class="tag">Evidence allocation</span><span class="tag">Adaptive exploration</span><span class="tag">Set compatibility</span>
+          <a href="https://aclanthology.org/2026.emnlp-main.1348/" target="_blank" rel="noopener noreferrer">BEAR, EMNLP 2026</a>
+          ·
+          <a href="https://aclanthology.org/2026.findings-emnlp.343/" target="_blank" rel="noopener noreferrer">HALT, Findings of EMNLP 2026</a>
+          ·
+          <a href="https://doi.org/10.1145/3799682.3840072" target="_blank" rel="noopener noreferrer">Beyond One-Shot Expansion, CIKM 2026</a>
+          ·
+          <a href="https://arxiv.org/abs/2610.15285" target="_blank" rel="noopener noreferrer">SG²RAG, arXiv 2026</a>
+          ·
+          <a href="https://arxiv.org/abs/2607.05712" target="_blank" rel="noopener noreferrer">Set-level compatibility, arXiv 2026</a>
+        </article>
+      </div>
+      <p class="small">The timeline is a map of related ideas. It is not a claim that every method directly extends the method before it.</p>
+    </section>
+
+    <section id="methods">
+      <p class="section-no">04 · Method map</p>
+      <h2>Related methods solve different parts of the problem.</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Method</th><th>Main unit</th><th>What it tries to do</th><th>Important limit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Top-K</strong></td><td>One document at a time</td><td>Return the K highest-scoring documents.</td><td>Can repeat the same evidence.</td></tr>
+            <tr><td><strong>MMR</strong></td><td>Document plus selected list</td><td>Balance relevance and novelty. Reduce near-duplicates.</td><td>Novelty does not prove that a document fills a required evidence gap.</td></tr>
+            <tr><td><strong>IA-Select / xQuAD / PM-2</strong></td><td>Query aspects</td><td>Cover different intents or sub-queries.</td><td>Need useful aspects and good estimates of their importance.</td></tr>
+            <tr><td><strong>RRF</strong></td><td>Multiple ranked lists</td><td>Combine results from different retrieval systems.</td><td>Fusion can add candidates, but does not directly optimize set completeness.</td></tr>
+            <tr><td><strong>ColBERT</strong></td><td>Query and document token vectors</td><td>Improve fine-grained query–passage matching.</td><td>Token interaction inside a document is not the same as selecting a complementary set of documents.</td></tr>
+            <tr><td><strong>MDR / Baleen</strong></td><td>Sequence of retrieval steps</td><td>Use evidence from earlier steps to find later evidence.</td><td>Sequential retrieval and static set selection are different designs.</td></tr>
+            <tr><td><strong>SetR</strong></td><td>Whole evidence set</td><td>Identify information needs and select passages that satisfy them together.</td><td>Set reasoning can add model cost and depends on the quality of the extracted needs.</td></tr>
+            <tr><td><strong>DISCo</strong></td><td>Set of documents and query tokens</td><td>Maximise collective contextual-token coverage with a specialised dense index.</td><td>Token coverage is not a proof that every required fact or relation is supported.</td></tr>
+            <tr><td><strong>BEAR</strong></td><td>Evidence budget across levels</td><td>Allocate evidence through hierarchical access and recovery.</td><td>Budget allocation is broader than one set-scoring rule.</td></tr>
+            <tr><td><strong>HALT</strong></td><td>Search stopping decision</td><td>Stop when evidence supports the required claims.</td><td>It decides when to stop. It does not define which selector should rank the next document.</td></tr>
+            <tr><td><strong>SG²RAG / set-level compatibility</strong></td><td>Document relations or query–set pair</td><td>Estimate the new information or compatibility that a set provides.</td><td>These are recent preprints. Their claims need independent testing.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <strong>Keep these terms separate.</strong> Diversity means that documents differ. Coverage means that documents address different parts of a query. Complementarity means that a document adds useful information given the documents already selected. Evidence sufficiency means that the set supports the answer. One property does not guarantee the next.
+      </div>
+    </section>
+
+    <section id="math">
+      <p class="section-no">05 · A simple set objective</p>
+      <h2>Measure the value added by the next document.</h2>
+      <p>Top-K uses a score for each document. A set-based method can instead measure how much the full set covers. The formula below is a simple coverage example. It is not the exact formula used by every paper.</p>
+      <div class="formula">
+        F(S | q) = Σ<sub>a ∈ A(q)</sub> w<sub>a</sub> · max<sub>d ∈ S</sub> c(a,d)
+        <span class="sub">The set value is the sum of the best coverage that the selected documents provide for each information need.</span>
+      </div>
+      <dl class="defs">
+        <dt>q</dt><dd>The query.</dd>
+        <dt>A(q)</dt><dd>The set of information needs or aspects in the query.</dd>
+        <dt>S</dt><dd>The documents selected so far.</dd>
+        <dt>a</dt><dd>One information need, such as a person, date, place or relation.</dd>
+        <dt>wₐ</dt><dd>The importance weight for that need.</dd>
+        <dt>c(a,d)</dt><dd>How well document d covers need a. A value near 1 means strong coverage.</dd>
+        <dt>max</dt><dd>For each need, use the best coverage from any selected document.</dd>
+      </dl>
+      <p><strong>Read the formula aloud:</strong> “The value of the selected set, given the query, is the sum of each information need's weight multiplied by the best coverage of that need from the selected documents.”</p>
+      <p>Now define the marginal gain of a new document:</p>
+      <div class="formula">
+        Δ(d | S, q) = F(S ∪ {d} | q) − F(S | q)
+        <span class="sub">Delta is the extra set value that document d adds when it joins the current set S.</span>
+      </div>
+      <p>A greedy method selects the document with the largest marginal gain. It then updates the set and repeats. A document that repeats an already-covered fact will have a small gain. A document that covers a missing fact can have a larger gain.</p>
+      <div class="note">
+        <strong>What submodular means.</strong> It means diminishing returns. A document can add a lot when the set is empty. The same document can add less after other documents already cover the same information. DISCo uses a submodular coverage objective. Not every complementary retrieval method must use this exact objective.
+      </div>
+      <p><strong>DISCo detail:</strong> its coverage units are contextual query-token vectors. Do not replace this with the claim that DISCo directly identifies every semantic fact, answer step or logical relation. Those are different levels of evidence.</p>
+    </section>
+
+    <section id="ceous">
+      <p class="section-no">06 · Connection to Ceous</p>
+      <h2>Our question is which documents should receive the reranker scores?</h2>
+      <p>Ceous studies test-time adaptation of a dense retriever from a small number of scores produced by a stronger reranker. The query vector can then change without changing the encoder weights or rebuilding the document vectors.</p>
+      <p>This creates a selection question. If the reranker can score only ten documents, which ten should it score? The dense Top-10 is a natural baseline. A coverage-based selector may provide different evidence and different score comparisons.</p>
+      <div class="flow" aria-label="The completed Ceous fixed-pool experiment">
+        <div class="node">Qwen dense search<small>Initial candidate retrieval</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node">Top 50 pool<small>Fixed candidate set</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node">Select 10<small>Dense or BERT coverage</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node">Reranker feedback<small>10 scalar scores</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node">Query residual<small>Fit, then search again</small></div>
+      </div>
+      <p>The coverage selector uses frozen BERT contextual-token features to choose document IDs from the Qwen dense Top-50. The selected BERT features are not added to the Qwen query vector. The query residual uses the Qwen embedding space and the reranker scores.</p>
+      <div class="note">
+        <strong>Experiment boundary.</strong> The completed Ceous runs use a DISCo-inspired selector inside the first Qwen dense Top-50. They do not build the original DISCo index. They do not retrieve new candidates outside the Top-50. Full first-stage complementary retrieval is a proposed next experiment, not a completed result.
+      </div>
+      <h3>What the recorded results say</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Study</th><th>Dense Top-10 feedback + TTT</th><th>Coverage Top-10 feedback + TTT</th><th>Correct reading</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>FiQA-200</strong><br><span class="small">200 previously exposed queries; 57,638 documents; nDCG@10</span></td>
+              <td>0.5060</td><td>0.4807</td>
+              <td>Coverage was lower by 0.0253. This exploratory result does not support a general claim that coverage is better.</td>
+            </tr>
+            <tr>
+              <td><strong>HotpotQA-HN DEV400</strong><br><span class="small">400 preregistered decision queries; 225,621 documents; nDCG@10</span></td>
+              <td>0.7195</td><td>0.7298</td>
+              <td>Coverage was higher by 0.0103. The paired interval was [−0.0041, +0.0251], so the preregistered decision gate was not passed.</td>
+            </tr>
+            <tr>
+              <td><strong>HotpotQA-HN P600</strong><br><span class="small">600 queries evaluated after the decision; nDCG@10</span></td>
+              <td>0.7447</td><td>0.7628</td>
+              <td>The later exploratory difference was +0.0181, with interval [+0.0062, +0.0303]. It is post-decision evidence, not a replacement for the DEV400 decision.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The results are mixed. The same selector can help on one dataset and hurt on another. More query-token coverage does not guarantee a better query update. The update also depends on the reranker scores and on the geometry of the Qwen document vectors.</p>
+      <p><strong>Research hypothesis:</strong> a complementary feedback set can provide useful new directions and score contrasts. It helps only when those signals align with the retriever's embedding space and the task's relevance needs. This is a hypothesis, not a theorem.</p>
+      <p class="small">For the full presentation and experiment explanation, see <a href="../ire-presentation-v5/index.html">Ceous Viva — Version 5</a> and <a href="./ire-retrieval-feedback-global-state-2026-11-16.html">From Query Feedback to a Global Retrieval State</a>.</p>
+    </section>
+
+    <section id="evaluation">
+      <p class="section-no">07 · How to test a complementary method</p>
+      <h2>Measure both relevance and set completeness.</h2>
+      <p>A method can increase diversity and still reduce answer quality. A good evaluation must test whether the selected set contains the evidence that the task needs.</p>
+      <div class="metric-list">
+        <div class="metric"><strong>Document relevance</strong>Use nDCG@K, MRR or Recall@K. These measure the quality of individual retrieved documents.</div>
+        <div class="metric"><strong>Evidence coverage</strong>Measure whether the set contains all required support facts or claims. Report complete evidence recall, not only partial recall.</div>
+        <div class="metric"><strong>Answer quality</strong>Measure answer EM or F1. A complete-looking set can still fail to support a correct answer.</div>
+        <div class="metric"><strong>Redundancy</strong>Measure duplicate evidence, pairwise similarity or repeated support for the same claim.</div>
+        <div class="metric"><strong>Cost</strong>Report latency, index size, token use, model calls and reranker scores. Equal K does not always mean equal compute.</div>
+        <div class="metric"><strong>Robustness</strong>Report per-query results, paired confidence intervals, hard cases and cases where the method loses.</div>
+      </div>
+      <h3>Controls that make the comparison fair</h3>
+      <ol>
+        <li>Use the same query set and the same corpus for every method.</li>
+        <li>Compare Top-K, MMR, aspect coverage, lexical–dense fusion and set-level methods.</li>
+        <li>Separate fixed-pool selection from first-stage retrieval that can find documents outside the pool.</li>
+        <li>Match the number of reranker scores. Also report the extra cost of token encoding, indexing and set reasoning.</li>
+        <li>Use support labels only for evaluation. Do not use the answer labels to choose feedback documents.</li>
+        <li>Report complete evidence coverage and answer quality with paired uncertainty. Do not report only average diversity.</li>
+      </ol>
+      <div class="note">
+        <strong>Three checks before claiming a gain.</strong> Did the set add a missing fact? Did it preserve the links needed to reason across documents? Did the gain remain when the cost and candidate pool were matched?
+      </div>
+    </section>
+
+    <section id="reading">
+      <p class="section-no">08 · Suggested reading order</p>
+      <h2>Read the core papers in this order.</h2>
+      <ol class="reading">
+        <li><strong>MMR (1998).</strong> Learn the first relevance–novelty trade-off. Ask why novelty alone is not enough.</li>
+        <li><strong>xQuAD (2010).</strong> Learn how a method can estimate which query aspects remain uncovered.</li>
+        <li><strong>If You Want to Go Far, Go Together (2021).</strong> Read an early example of joint candidate evidence retrieval for multi-hop QA.</li>
+        <li><strong>SetR (ACL 2025).</strong> Study the shift from individual passage reranking to set selection.</li>
+        <li><strong>DISCo (ICLR 2026).</strong> Study collective query-token coverage, submodularity and the dense subset index.</li>
+        <li><strong>BEAR (EMNLP 2026) and Beyond One-Shot Expansion (CIKM 2026).</strong> Compare evidence-budget allocation with adaptive evidence exploration.</li>
+        <li><strong>SG²RAG and Set-level Compatibility (2026 preprints).</strong> Study explicit semantic gain and learned query–set compatibility. Treat them as recent preprints.</li>
+      </ol>
+      <p>Read the feedback line separately: <a href="https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf" target="_blank" rel="noopener noreferrer">Rocchio and pseudo-relevance feedback</a> → <a href="https://aclanthology.org/2023.findings-acl.354/" target="_blank" rel="noopener noreferrer">TOuR</a> → <a href="https://arxiv.org/abs/2305.11744" target="_blank" rel="noopener noreferrer">ReFIT</a> → <a href="https://arxiv.org/abs/2608.12569" target="_blank" rel="noopener noreferrer">TTT-Embed</a>. This line explains how feedback can change a query representation. It does not, by itself, solve complementary set selection.</p>
+    </section>
+
+    <section id="references">
+      <p class="section-no">09 · References</p>
+      <h2>Primary papers and source links</h2>
+      <p class="small">Conference and publisher pages are preferred where available. The two 2026 set-level papers and SG²RAG are arXiv preprints. The links below support the historical descriptions on this page.</p>
+      <ol class="refs">
+        <li>Manning, Raghavan and Schütze. <em>Introduction to Information Retrieval</em>, Chapter 9: Relevance Feedback and Pseudo-Relevance Feedback. <span class="venue">Book, 2008.</span> <a href="https://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf" target="_blank" rel="noopener noreferrer">Read</a></li>
+        <li>Carbonell and Goldstein. <em>The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries.</em> <span class="venue">SIGIR 1998.</span> <a href="https://doi.org/10.1145/290941.291025" target="_blank" rel="noopener noreferrer">DOI</a></li>
+        <li>Agrawal et al. <em>Diversifying Search Results.</em> <span class="venue">WSDM 2009.</span> <a href="https://www.microsoft.com/en-us/research/publication/diversifying-search-results/" target="_blank" rel="noopener noreferrer">Paper page</a></li>
+        <li>Cormack, Clarke and Büttcher. <em>Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods.</em> <span class="venue">SIGIR 2009.</span> <a href="https://doi.org/10.1145/1571941.1572114" target="_blank" rel="noopener noreferrer">DOI</a></li>
+        <li>Santos, Macdonald and Ounis. <em>Exploiting Query Reformulations for Web Search Result Diversification.</em> <span class="venue">WWW 2010.</span> <a href="https://doi.org/10.1145/1772690.1772780" target="_blank" rel="noopener noreferrer">DOI</a></li>
+        <li>Dang and Croft. <em>Diversity by Proportionality: An Election-Based Approach to Search Result Diversification.</em> <span class="venue">SIGIR 2012.</span> <a href="https://doi.org/10.1145/2348283.2348296" target="_blank" rel="noopener noreferrer">DOI</a></li>
+        <li>Khattab and Zaharia. <em>ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT.</em> <span class="venue">SIGIR 2020.</span> <a href="https://arxiv.org/abs/2004.12832" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+        <li>Xiong et al. <em>Answering Complex Open-Domain Questions with Multi-Hop Dense Retrieval.</em> <span class="venue">ICLR 2021.</span> <a href="https://openreview.net/forum?id=EMHoBG0avc1" target="_blank" rel="noopener noreferrer">OpenReview</a></li>
+        <li>Yadav, Bethard and Surdeanu. <em>If You Want to Go Far Go Together: Unsupervised Joint Candidate Evidence Retrieval for Multi-hop Question Answering.</em> <span class="venue">NAACL 2021.</span> <a href="https://aclanthology.org/2021.naacl-main.363/" target="_blank" rel="noopener noreferrer">ACL Anthology</a></li>
+        <li>Khattab, Potts and Zaharia. <em>Baleen: Robust Multi-Hop Reasoning at Scale via Condensed Retrieval.</em> <span class="venue">NeurIPS 2021.</span> <a href="https://proceedings.neurips.cc/paper/2021/hash/e8b1cbd05f6e6a358a81dee52493dd06-Abstract.html" target="_blank" rel="noopener noreferrer">Proceedings</a></li>
+        <li>Sung et al. <em>Optimizing Test-Time Query Representations for Dense Retrieval.</em> <span class="venue">Findings of ACL 2023.</span> <a href="https://aclanthology.org/2023.findings-acl.354/" target="_blank" rel="noopener noreferrer">ACL Anthology</a></li>
+        <li>Reddy et al. <em>ReFIT: Relevance Feedback from a Reranker during Inference.</em> <span class="venue">arXiv 2023; later version 2024.</span> <a href="https://arxiv.org/abs/2305.11744" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+        <li>Lee et al. <em>Shifting from Ranking to Set Selection for Retrieval Augmented Generation.</em> <span class="venue">ACL 2025.</span> <a href="https://aclanthology.org/2025.acl-long.861/" target="_blank" rel="noopener noreferrer">ACL Anthology</a></li>
+        <li>Nair et al. <em>A Dense Subset Index for Collective Query Coverage.</em> <span class="venue">ICLR 2026.</span> <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/6ded182245f8e4db3963d2027174133d-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">Proceedings</a></li>
+        <li>Sun et al. <em>BEAR: Budgeted Evidence Allocation for Multi-Document Reasoning.</em> <span class="venue">EMNLP 2026.</span> <a href="https://aclanthology.org/2026.emnlp-main.1348/" target="_blank" rel="noopener noreferrer">ACL Anthology</a></li>
+        <li>Roh and Han. <em>HALT: Verification-Aware Stopping for Retrieval-Augmented Search Agents.</em> <span class="venue">Findings of EMNLP 2026.</span> <a href="https://aclanthology.org/2026.findings-emnlp.343/" target="_blank" rel="noopener noreferrer">ACL Anthology</a></li>
+        <li>Yun and Kim. <em>Beyond One-Shot Expansion: Contrastive Evidence Exploration for Multi-Hop Retrieval.</em> <span class="venue">CIKM 2026.</span> <a href="https://doi.org/10.1145/3799682.3840072" target="_blank" rel="noopener noreferrer">DOI</a></li>
+        <li>Li et al. <em>Retrieving Complementary Evidence for Multi-Hop RAG with Semantic Gain Graphs.</em> <span class="venue">arXiv 2026 preprint.</span> <a href="https://arxiv.org/abs/2610.15285" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+        <li>Song and Lee. <em>Retrieving a Set, Not Independent Passages: Set-Level Compatibility Learning for Efficient Set Exploration.</em> <span class="venue">arXiv 2026 preprint.</span> <a href="https://arxiv.org/abs/2607.05712" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+        <li>Chen and Wu. <em>Test-Time Optimization of Query Embeddings with Ranking Aware Reward Maximization.</em> <span class="venue">arXiv 2026 preprint; TTT-Embed.</span> <a href="https://arxiv.org/abs/2608.12569" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="shell">
+    <p><strong>Ceous · Information Retrieval</strong></p>
+    <p>This is a research learning page. It is written in simplified technical English. It is not an official ASD-STE100 compliance assessment.</p>
+    <p>Last checked: 05 December 2026 · <a href="../index.html">Explainer index</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var topButton = document.getElementById('topk-button');
+  var complementaryButton = document.getElementById('complement-button');
+  var result = document.getElementById('demo-result');
+  var docs = Array.prototype.slice.call(document.querySelectorAll('[data-doc]'));
+
+  function render(mode) {
+    var selected = mode === 'topk' ? ['A', 'B'] : ['A', 'C'];
+    docs.forEach(function (doc) {
+      doc.classList.toggle('selected', selected.indexOf(doc.getAttribute('data-doc')) !== -1);
+    });
+    topButton.setAttribute('aria-pressed', mode === 'topk' ? 'true' : 'false');
+    complementaryButton.setAttribute('aria-pressed', mode === 'complementary' ? 'true' : 'false');
+
+    if (mode === 'topk') {
+      result.innerHTML = '<p><strong>Top-K selects A and B.</strong> Both documents have high individual scores. Both cover the founder fact. The first office fact is still missing.</p><p class="small"><strong>Coverage:</strong> 1 of 2 required facts.</p>';
+    } else {
+      result.innerHTML = '<p><strong>Complementary selection chooses A and C.</strong> Document A covers the founder. Document C adds the first office location. The set covers both required facts.</p><p class="small"><strong>Coverage:</strong> 2 of 2 required facts.</p>';
+    }
+  }
+
+  topButton.addEventListener('click', function () { render('topk'); });
+  complementaryButton.addEventListener('click', function () { render('complementary'); });
+  render('topk');
+}());
+</script>
+</body>
+</html>
