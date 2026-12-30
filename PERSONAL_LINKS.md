@@ -12,6 +12,7 @@ Canonical registry for the public pages linked at [nilansa.github.io/personal-li
 
 ## Research
 
+- [Researchers to follow](https://nilansa.github.io/researchers/) — Curated research profiles and papers on representation learning, world models, and model evaluation.
 - [CS Conf](https://nilansa.github.io/cs-conf/) — Conference and submission deadlines.
 - [Live Trackers](https://nilansa.github.io/cs-conf/trackers.html) — Original AI, CS, workshop and ML competition trackers with live upstream links.
 - [Conference Hub](https://nilansa.github.io/cs-conf/hub/) — Research paper discovery and exploration (ConfHub).
@@ -39,5 +40,5 @@ Canonical registry for the public pages linked at [nilansa.github.io/personal-li
 5. Review what is public: `noindex` is **not** access control. Never add private URLs or secrets here.
 6. Check internal navigation and GitHub Pages deployment before calling it live.
 
-Last updated: 2026-11-13 (Asia/Kolkata).
+Last updated: 2026-12-30 (Asia/Kolkata).
 
